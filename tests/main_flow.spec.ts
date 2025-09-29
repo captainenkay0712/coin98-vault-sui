@@ -87,682 +87,682 @@ describe('Main Flow', () => {
         if (mockUser3Res.status !== 'Success') throw new Error(`Faucet failed for mock_user_3: ${JSON.stringify(mockUser3Res)}`);
     }, 30_000);
 
-    // describe('Module Factory', () => {
-    //     describe('create_factory', () => {
-    //         describe('success', () => {
-    //             it('should create factory', async () => {
-    //                 const tx = new Transaction();
+    describe('Module Factory', () => {
+        describe('create_factory', () => {
+            describe('success', () => {
+                it('should create factory', async () => {
+                    const tx = new Transaction();
     
-    //                 tx.moveCall({
-    //                     target: `${VAULT_PACKAGE_ID}::factory::create_factory`,
-    //                     arguments: [
-    //                         tx.pure.address(sender)
-    //                     ],
-    //                 });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::factory::create_factory`,
+                        arguments: [
+                            tx.pure.address(sender)
+                        ],
+                    });
     
-    //                const result = await sendTransaction(client, keypair, tx);
+                   const result = await sendTransaction(client, keypair, tx);
     
-    //                 expect(result.effects?.status.status).toBe('success');
+                    expect(result.effects?.status.status).toBe('success');
     
-    //                 const factoryObject: any = result.objectChanges?.find(
-    //                     (change) =>
-    //                         change.type === 'created' &&
-    //                         change.objectType.includes('::factory::Factory')
-    //                 );
+                    const factoryObject: any = result.objectChanges?.find(
+                        (change) =>
+                            change.type === 'created' &&
+                            change.objectType.includes('::factory::Factory')
+                    );
 
-    //                 const feesObject: any = result.objectChanges?.find(
-    //                     (change) =>
-    //                         change.type === 'created' &&
-    //                         change.objectType.includes('::fees::Fees')
-    //                 );
+                    const feesObject: any = result.objectChanges?.find(
+                        (change) =>
+                            change.type === 'created' &&
+                            change.objectType.includes('::fees::Fees')
+                    );
     
-    //                 const owner = await getOwner(client, factoryObject);
-    //                 const fee = await getFee(client, factoryObject, feesObject);
-    //                 const ownerReward = await getOwnerReward(client, factoryObject, feesObject);
+                    const owner = await getOwner(client, factoryObject);
+                    const fee = await getFee(client, factoryObject, feesObject);
+                    const ownerReward = await getOwnerReward(client, factoryObject, feesObject);
                     
-    //                 expect(owner).toBe(sender);
-    //                 expect(fee).toBe(0);
-    //                 expect(ownerReward).toBe(0);
-    //             });
-    //         })
+                    expect(owner).toBe(sender);
+                    expect(fee).toBe(0);
+                    expect(ownerReward).toBe(0);
+                });
+            })
     
-    //         describe('fail', () => {
-    //             it('invalid root sender', async () => {
-    //                 const tx = new Transaction();
+            describe('fail', () => {
+                it('invalid root sender', async () => {
+                    const tx = new Transaction();
     
-    //                 tx.moveCall({
-    //                     target: `${VAULT_PACKAGE_ID}::factory::create_factory`,
-    //                     arguments: [tx.pure.address(fake_sender)],
-    //                 });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::factory::create_factory`,
+                        arguments: [tx.pure.address(fake_sender)],
+                    });
     
-    //                 const result = await sendTransaction(client, fake_keypair, tx);
+                    const result = await sendTransaction(client, fake_keypair, tx);
                     
-    //                 expect(result.effects?.status.status).toBe('failure');
-    //                 expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_CALLER_NOT_ROOT);
-    //             });
-    //         })
-    //     })
+                    expect(result.effects?.status.status).toBe('failure');
+                    expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_CALLER_NOT_ROOT);
+                });
+            })
+        })
     
-    //     describe('transfer_ownership', () => {
-    //         let factoryObject: any;
+        describe('transfer_ownership', () => {
+            let factoryObject: any;
     
-    //         beforeEach(async () => {
-    //             const tx = new Transaction();
+            beforeEach(async () => {
+                const tx = new Transaction();
     
-    //             tx.moveCall({
-    //                 target: `${VAULT_PACKAGE_ID}::factory::create_factory`,
-    //                 arguments: [tx.pure.address(sender)],
-    //             });
+                tx.moveCall({
+                    target: `${VAULT_PACKAGE_ID}::factory::create_factory`,
+                    arguments: [tx.pure.address(sender)],
+                });
 
-    //             const result = await sendTransaction(client, keypair, tx);
+                const result = await sendTransaction(client, keypair, tx);
     
-    //             factoryObject = result.objectChanges?.find(
-    //                 (change) =>
-    //                     change.type === 'created' &&
-    //                     change.objectType.includes('::factory::Factory')
-    //             );
-    //         });
+                factoryObject = result.objectChanges?.find(
+                    (change) =>
+                        change.type === 'created' &&
+                        change.objectType.includes('::factory::Factory')
+                );
+            });
             
-    //         describe('success', () => {
-    //             it('should transfer ownership', async () => {
-    //                 const tx = new Transaction();
+            describe('success', () => {
+                it('should transfer ownership', async () => {
+                    const tx = new Transaction();
     
-    //                 tx.moveCall({
-    //                     target: `${VAULT_PACKAGE_ID}::factory::transfer_ownership`,
-    //                     arguments: [
-    //                         tx.sharedObjectRef({
-    //                           objectId: factoryObject.objectId,
-    //                           initialSharedVersion: factoryObject.version,
-    //                           mutable: true,
-    //                         }),
-    //                         tx.pure.address(new_owner),
-    //                     ],
-    //                 });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::factory::transfer_ownership`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: factoryObject.objectId,
+                              initialSharedVersion: factoryObject.version,
+                              mutable: true,
+                            }),
+                            tx.pure.address(new_owner),
+                        ],
+                    });
 
-    //                 const result = await sendTransaction(client, keypair, tx);
+                    const result = await sendTransaction(client, keypair, tx);
     
-    //                 const owner = await getOwner(client, factoryObject);
-    //                 const pending_owner = await getPendingOwner(client, factoryObject);
+                    const owner = await getOwner(client, factoryObject);
+                    const pending_owner = await getPendingOwner(client, factoryObject);
     
-    //                 expect(owner).toBe(sender);
-    //                 expect(pending_owner).toBe(new_owner);
-    //             });
-    //         })
+                    expect(owner).toBe(sender);
+                    expect(pending_owner).toBe(new_owner);
+                });
+            })
     
-    //         describe('fail', () => {
-    //             it('non-owner sender', async () => {
-    //                 const tx = new Transaction();
+            describe('fail', () => {
+                it('non-owner sender', async () => {
+                    const tx = new Transaction();
     
-    //                 tx.moveCall({
-    //                     target: `${VAULT_PACKAGE_ID}::factory::transfer_ownership`,
-    //                     arguments: [
-    //                         tx.sharedObjectRef({
-    //                           objectId: factoryObject.objectId,
-    //                           initialSharedVersion: factoryObject.version,
-    //                           mutable: true,
-    //                         }),
-    //                         tx.pure.address(fake_sender),
-    //                     ],
-    //                 });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::factory::transfer_ownership`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: factoryObject.objectId,
+                              initialSharedVersion: factoryObject.version,
+                              mutable: true,
+                            }),
+                            tx.pure.address(fake_sender),
+                        ],
+                    });
     
-    //                 const result = await sendTransaction(client, fake_keypair, tx);
+                    const result = await sendTransaction(client, fake_keypair, tx);
     
-    //                 expect(result.effects?.status.status).toBe('failure')
-    //                 expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_OWNABLE_INVALID_OWNER);
-    //             });
-    //         })
-    //     })
+                    expect(result.effects?.status.status).toBe('failure')
+                    expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_OWNABLE_INVALID_OWNER);
+                });
+            })
+        })
     
-    //     describe('accept_ownership', () => {
-    //         let factoryObject: any;
+        describe('accept_ownership', () => {
+            let factoryObject: any;
     
-    //         beforeEach(async () => {    
-    //             const tx = new Transaction();
+            beforeEach(async () => {    
+                const tx = new Transaction();
     
-    //             tx.moveCall({
-    //                 target: `${VAULT_PACKAGE_ID}::factory::create_factory`,
-    //                 arguments: [tx.pure.address(sender)],
-    //             });
+                tx.moveCall({
+                    target: `${VAULT_PACKAGE_ID}::factory::create_factory`,
+                    arguments: [tx.pure.address(sender)],
+                });
     
-    //             const result = await sendTransaction(client, keypair, tx);
+                const result = await sendTransaction(client, keypair, tx);
     
-    //             factoryObject = result.objectChanges?.find(
-    //                 (change) =>
-    //                     change.type === 'created' &&
-    //                     change.objectType.includes('::factory::Factory')
-    //             );
+                factoryObject = result.objectChanges?.find(
+                    (change) =>
+                        change.type === 'created' &&
+                        change.objectType.includes('::factory::Factory')
+                );
     
-    //             const transferTx = new Transaction();
+                const transferTx = new Transaction();
     
-    //             transferTx.moveCall({
-    //                 target: `${VAULT_PACKAGE_ID}::factory::transfer_ownership`,
-    //                 arguments: [
-    //                     transferTx.sharedObjectRef({
-    //                       objectId: factoryObject.objectId,
-    //                       initialSharedVersion: factoryObject.version,
-    //                       mutable: true,
-    //                     }),
-    //                     transferTx.pure.address(new_owner),
-    //                 ],
-    //             });
+                transferTx.moveCall({
+                    target: `${VAULT_PACKAGE_ID}::factory::transfer_ownership`,
+                    arguments: [
+                        transferTx.sharedObjectRef({
+                          objectId: factoryObject.objectId,
+                          initialSharedVersion: factoryObject.version,
+                          mutable: true,
+                        }),
+                        transferTx.pure.address(new_owner),
+                    ],
+                });
 
-    //             await sendTransaction(client, keypair, transferTx);
-    //         });
+                await sendTransaction(client, keypair, transferTx);
+            });
             
-    //         describe('success', () => {
-    //             it('should accept ownership', async () => {
-    //                 const tx = new Transaction();
+            describe('success', () => {
+                it('should accept ownership', async () => {
+                    const tx = new Transaction();
     
-    //                 tx.moveCall({
-    //                     target: `${VAULT_PACKAGE_ID}::factory::accept_ownership`,
-    //                     arguments: [
-    //                         tx.sharedObjectRef({
-    //                           objectId: factoryObject.objectId,
-    //                           initialSharedVersion: factoryObject.version,
-    //                           mutable: true,
-    //                         }),
-    //                     ],
-    //                 });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::factory::accept_ownership`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: factoryObject.objectId,
+                              initialSharedVersion: factoryObject.version,
+                              mutable: true,
+                            }),
+                        ],
+                    });
 
-    //                 await sendTransaction(client, new_owner_keypair, tx);
+                    await sendTransaction(client, new_owner_keypair, tx);
     
-    //                 const owner = await getOwner(client, factoryObject);
-    //                 const pending_owner = await getPendingOwner(client, factoryObject);
+                    const owner = await getOwner(client, factoryObject);
+                    const pending_owner = await getPendingOwner(client, factoryObject);
     
-    //                 expect(owner).toBe(new_owner);
-    //                 expect(pending_owner).toBe(ZERO_ADDRESS);
-    //             });
-    //         })
+                    expect(owner).toBe(new_owner);
+                    expect(pending_owner).toBe(ZERO_ADDRESS);
+                });
+            })
     
-    //         describe('fail', () => {
-    //             it('non-pending owner sender', async () => {
-    //                 const tx = new Transaction();
+            describe('fail', () => {
+                it('non-pending owner sender', async () => {
+                    const tx = new Transaction();
     
-    //                 tx.moveCall({
-    //                     target: `${VAULT_PACKAGE_ID}::factory::accept_ownership`,
-    //                     arguments: [
-    //                         tx.sharedObjectRef({
-    //                           objectId: factoryObject.objectId,
-    //                           initialSharedVersion: factoryObject.version,
-    //                           mutable: true,
-    //                         }),
-    //                     ],
-    //                 });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::factory::accept_ownership`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: factoryObject.objectId,
+                              initialSharedVersion: factoryObject.version,
+                              mutable: true,
+                            }),
+                        ],
+                    });
 
-    //                 const result = await sendTransaction(client, fake_keypair, tx);
+                    const result = await sendTransaction(client, fake_keypair, tx);
     
-    //                 expect(result.effects?.status.status).toBe('failure')
-    //                 expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_OWNABLE_INVALID_PENDING_OWNER);
-    //             });
-    //         })
-    //     })
+                    expect(result.effects?.status.status).toBe('failure')
+                    expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_OWNABLE_INVALID_PENDING_OWNER);
+                });
+            })
+        })
     
-    //     describe('set_fee', () => {
-    //         let factoryObject: any;
-    //         let feesObject: any;
+        describe('set_fee', () => {
+            let factoryObject: any;
+            let feesObject: any;
     
-    //         beforeEach(async () => {
-    //             const tx = new Transaction();
+            beforeEach(async () => {
+                const tx = new Transaction();
     
-    //             tx.moveCall({
-    //                 target: `${VAULT_PACKAGE_ID}::factory::create_factory`,
-    //                 arguments: [tx.pure.address(sender)],
-    //             });
+                tx.moveCall({
+                    target: `${VAULT_PACKAGE_ID}::factory::create_factory`,
+                    arguments: [tx.pure.address(sender)],
+                });
     
-    //             const result = await sendTransaction(client, keypair, tx);
+                const result = await sendTransaction(client, keypair, tx);
     
-    //             factoryObject = result.objectChanges?.find(
-    //                 (change) =>
-    //                     change.type === 'created' &&
-    //                     change.objectType.includes('::factory::Factory')
-    //             );
+                factoryObject = result.objectChanges?.find(
+                    (change) =>
+                        change.type === 'created' &&
+                        change.objectType.includes('::factory::Factory')
+                );
     
-    //             feesObject = result.objectChanges?.find(
-    //                 (change) =>
-    //                     change.type === 'created' &&
-    //                     change.objectType.includes('::fees::Fees')
-    //             );
-    //         });
+                feesObject = result.objectChanges?.find(
+                    (change) =>
+                        change.type === 'created' &&
+                        change.objectType.includes('::fees::Fees')
+                );
+            });
     
-    //         describe('success', () => {
-    //             it('should set fee', async () => {
-    //                 const tx = new Transaction();
+            describe('success', () => {
+                it('should set fee', async () => {
+                    const tx = new Transaction();
     
-    //                 tx.moveCall({
-    //                     target: `${VAULT_PACKAGE_ID}::factory::set_fee`,
-    //                     arguments: [
-    //                         tx.sharedObjectRef({
-    //                           objectId: factoryObject.objectId,
-    //                           initialSharedVersion: factoryObject.version,
-    //                           mutable: true,
-    //                         }),
-    //                         tx.sharedObjectRef({
-    //                           objectId: feesObject.objectId,
-    //                           initialSharedVersion: feesObject.version,
-    //                           mutable: true,
-    //                         }),
-    //                         tx.pure.u64(fee),
-    //                         tx.pure.u64(ownerReward),
-    //                     ],
-    //                 });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::factory::set_fee`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: factoryObject.objectId,
+                              initialSharedVersion: factoryObject.version,
+                              mutable: true,
+                            }),
+                            tx.sharedObjectRef({
+                              objectId: feesObject.objectId,
+                              initialSharedVersion: feesObject.version,
+                              mutable: true,
+                            }),
+                            tx.pure.u64(fee),
+                            tx.pure.u64(ownerReward),
+                        ],
+                    });
     
-    //                 const result = await sendTransaction(client, keypair, tx);
+                    const result = await sendTransaction(client, keypair, tx);
     
-    //                 expect(result.effects?.status.status).toBe('success');
+                    expect(result.effects?.status.status).toBe('success');
     
-    //                 const resultFee = await getFee(client, factoryObject, feesObject);
-    //                 const resultOwnerReward = await getOwnerReward(client, factoryObject, feesObject);
+                    const resultFee = await getFee(client, factoryObject, feesObject);
+                    const resultOwnerReward = await getOwnerReward(client, factoryObject, feesObject);
                     
-    //                 expect(resultFee).toBe(fee);
-    //                 expect(resultOwnerReward).toBe(ownerReward);
-    //             });
-    //         })
+                    expect(resultFee).toBe(fee);
+                    expect(resultOwnerReward).toBe(ownerReward);
+                });
+            })
     
-    //         describe('fail', () => {
-    //             it('non-owner sender', async () => {
-    //                 const tx = new Transaction();
+            describe('fail', () => {
+                it('non-owner sender', async () => {
+                    const tx = new Transaction();
     
-    //                 tx.moveCall({
-    //                     target: `${VAULT_PACKAGE_ID}::factory::set_fee`,
-    //                     arguments: [
-    //                         tx.sharedObjectRef({
-    //                           objectId: factoryObject.objectId,
-    //                           initialSharedVersion: factoryObject.version,
-    //                           mutable: true,
-    //                         }),
-    //                         tx.sharedObjectRef({
-    //                           objectId: feesObject.objectId,
-    //                           initialSharedVersion: feesObject.version,
-    //                           mutable: true,
-    //                         }),
-    //                         tx.pure.u64(fee),
-    //                         tx.pure.u64(ownerReward),
-    //                     ],
-    //                 });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::factory::set_fee`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: factoryObject.objectId,
+                              initialSharedVersion: factoryObject.version,
+                              mutable: true,
+                            }),
+                            tx.sharedObjectRef({
+                              objectId: feesObject.objectId,
+                              initialSharedVersion: feesObject.version,
+                              mutable: true,
+                            }),
+                            tx.pure.u64(fee),
+                            tx.pure.u64(ownerReward),
+                        ],
+                    });
     
-    //                 const result = await sendTransaction(client, fake_keypair, tx);
+                    const result = await sendTransaction(client, fake_keypair, tx);
 
                     
-    //                 expect(result.effects?.status.status).toBe('failure');
-    //                 expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_OWNABLE_INVALID_OWNER);
-    //             });
+                    expect(result.effects?.status.status).toBe('failure');
+                    expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_OWNABLE_INVALID_OWNER);
+                });
     
-    //             it('invalid fee', async () => {
-    //                 const invalidOwnerReward = fee + 1;
+                it('invalid fee', async () => {
+                    const invalidOwnerReward = fee + 1;
                     
-    //                 const tx = new Transaction();
+                    const tx = new Transaction();
     
-    //                 tx.moveCall({
-    //                     target: `${VAULT_PACKAGE_ID}::factory::set_fee`,
-    //                     arguments: [
-    //                         tx.sharedObjectRef({
-    //                           objectId: factoryObject.objectId,
-    //                           initialSharedVersion: factoryObject.version,
-    //                           mutable: true,
-    //                         }),
-    //                         tx.sharedObjectRef({
-    //                           objectId: feesObject.objectId,
-    //                           initialSharedVersion: feesObject.version,
-    //                           mutable: true,
-    //                         }),
-    //                         tx.pure.u64(fee),
-    //                         tx.pure.u64(invalidOwnerReward),
-    //                     ],
-    //                 });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::factory::set_fee`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: factoryObject.objectId,
+                              initialSharedVersion: factoryObject.version,
+                              mutable: true,
+                            }),
+                            tx.sharedObjectRef({
+                              objectId: feesObject.objectId,
+                              initialSharedVersion: feesObject.version,
+                              mutable: true,
+                            }),
+                            tx.pure.u64(fee),
+                            tx.pure.u64(invalidOwnerReward),
+                        ],
+                    });
     
-    //                 const result = await sendTransaction(client, keypair, tx);
+                    const result = await sendTransaction(client, keypair, tx);
                     
-    //                 expect(result.effects?.status.status).toBe('failure');
-    //                 expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_INVALID_REWARD_AMOUNT);
-    //             });
+                    expect(result.effects?.status.status).toBe('failure');
+                    expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_INVALID_REWARD_AMOUNT);
+                });
     
-    //             it('invalid fees object', async () => {
-    //                 const invalidFeesObject = {
-    //                     type: 'created',
-    //                     sender: '0x0e753adcf1dbf8107f599046ff6e1635220a4ec6f010f68a9535413efe5e4f74',
-    //                     owner: { Shared: { initial_shared_version: 32588 } },
-    //                     objectType: '0x7ba153fdada63a9813f34ea6bd3c9ba894822c5e430bdf6dbfacfba3ffe9bbc2::fees::Fees',
-    //                     objectId: '0x39ca26dbe5140985439f2ee3b5a16b5b92e48a793609323351ea1237f812101b',
-    //                     version: '32588',
-    //                     digest: '45yi5uVGwkbxghN28QwJnaGBPq2AmEKxs9jzU9BQi2yr'
-    //                 }
+                it('invalid fees object', async () => {
+                    const invalidFeesObject = {
+                        type: 'created',
+                        sender: '0x0e753adcf1dbf8107f599046ff6e1635220a4ec6f010f68a9535413efe5e4f74',
+                        owner: { Shared: { initial_shared_version: 32588 } },
+                        objectType: '0x7ba153fdada63a9813f34ea6bd3c9ba894822c5e430bdf6dbfacfba3ffe9bbc2::fees::Fees',
+                        objectId: '0x39ca26dbe5140985439f2ee3b5a16b5b92e48a793609323351ea1237f812101b',
+                        version: '32588',
+                        digest: '45yi5uVGwkbxghN28QwJnaGBPq2AmEKxs9jzU9BQi2yr'
+                    }
     
-    //                 const tx = new Transaction();
+                    const tx = new Transaction();
     
-    //                 tx.moveCall({
-    //                     target: `${VAULT_PACKAGE_ID}::factory::set_fee`,
-    //                     arguments: [
-    //                         tx.sharedObjectRef({
-    //                           objectId: factoryObject.objectId,
-    //                           initialSharedVersion: factoryObject.version,
-    //                           mutable: true,
-    //                         }),
-    //                         tx.sharedObjectRef({
-    //                           objectId: invalidFeesObject.objectId,
-    //                           initialSharedVersion: invalidFeesObject.version,
-    //                           mutable: true,
-    //                         }),
-    //                         tx.pure.u64(fee),
-    //                         tx.pure.u64(ownerReward),
-    //                     ],
-    //                 });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::factory::set_fee`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: factoryObject.objectId,
+                              initialSharedVersion: factoryObject.version,
+                              mutable: true,
+                            }),
+                            tx.sharedObjectRef({
+                              objectId: invalidFeesObject.objectId,
+                              initialSharedVersion: invalidFeesObject.version,
+                              mutable: true,
+                            }),
+                            tx.pure.u64(fee),
+                            tx.pure.u64(ownerReward),
+                        ],
+                    });
     
-    //                 const result = await sendTransaction(client, keypair, tx);
+                    const result = await sendTransaction(client, keypair, tx);
                     
-    //                 expect(result.effects?.status.status).toBe('failure');
-    //                 expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_INVALID_FEES);
-    //             });
-    //         })
-    //     })
+                    expect(result.effects?.status.status).toBe('failure');
+                    expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_INVALID_FEES);
+                });
+            })
+        })
     
-    //     describe('create_vault', () => {
-    //         let factoryObject: any;
+        describe('create_vault', () => {
+            let factoryObject: any;
     
-    //         beforeEach(async () => {
-    //             const tx = new Transaction();
+            beforeEach(async () => {
+                const tx = new Transaction();
     
-    //             tx.moveCall({
-    //                 target: `${VAULT_PACKAGE_ID}::factory::create_factory`,
-    //                 arguments: [tx.pure.address(sender)],
-    //             });
+                tx.moveCall({
+                    target: `${VAULT_PACKAGE_ID}::factory::create_factory`,
+                    arguments: [tx.pure.address(sender)],
+                });
     
-    //             const result = await sendTransaction(client, keypair, tx);
+                const result = await sendTransaction(client, keypair, tx);
     
-    //             factoryObject = result.objectChanges?.find(
-    //                 (change) =>
-    //                     change.type === 'created' &&
-    //                     change.objectType.includes('::factory::Factory')
-    //             );
-    //         });
+                factoryObject = result.objectChanges?.find(
+                    (change) =>
+                        change.type === 'created' &&
+                        change.objectType.includes('::factory::Factory')
+                );
+            });
     
-    //         describe('success', () => {
-    //             it('should create vault', async () => {
-    //                 const vaultOwnerKeyPair = Ed25519Keypair.generate();
-    //                 const vaultOwner = vaultOwnerKeyPair.getPublicKey().toSuiAddress();
+            describe('success', () => {
+                it('should create vault', async () => {
+                    const vaultOwnerKeyPair = Ed25519Keypair.generate();
+                    const vaultOwner = vaultOwnerKeyPair.getPublicKey().toSuiAddress();
                     
-    //                 const tx = new Transaction();
+                    const tx = new Transaction();
     
-    //                 tx.moveCall({
-    //                     target: `${VAULT_PACKAGE_ID}::factory::create_vault`,
-    //                     arguments: [
-    //                         tx.sharedObjectRef({
-    //                           objectId: factoryObject.objectId,
-    //                           initialSharedVersion: factoryObject.version,
-    //                           mutable: true,
-    //                         }),
-    //                         tx.pure.address(vaultOwner),
-    //                     ],
-    //                 });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::factory::create_vault`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: factoryObject.objectId,
+                              initialSharedVersion: factoryObject.version,
+                              mutable: true,
+                            }),
+                            tx.pure.address(vaultOwner),
+                        ],
+                    });
     
-    //                 const result = await sendTransaction(client, keypair, tx);
+                    const result = await sendTransaction(client, keypair, tx);
     
-    //                 expect(result.effects?.status.status).toBe('success');
+                    expect(result.effects?.status.status).toBe('success');
     
-    //                 const vaultObject: any = result.objectChanges?.find(
-    //                     (change) =>
-    //                         change.type === 'created' &&
-    //                         change.objectType.includes('::vault::Vault')
-    //                 );
+                    const vaultObject: any = result.objectChanges?.find(
+                        (change) =>
+                            change.type === 'created' &&
+                            change.objectType.includes('::vault::Vault')
+                    );
     
-    //                 const vaults = await getVaults(client, factoryObject);
-    //                 const owner = await getOwner(client, vaultObject, `${VAULT_PACKAGE_ID}::vault::owner`);
-    //                 const admins = await getAdmins(client, vaultObject);
+                    const vaults = await getVaults(client, factoryObject);
+                    const owner = await getOwner(client, vaultObject, `${VAULT_PACKAGE_ID}::vault::owner`);
+                    const admins = await getAdmins(client, vaultObject);
     
-    //                 expect(vaults).toContain(vaultObject?.objectId);
-    //                 expect(owner).toBe(vaultOwner);
-    //                 expect(admins).toContain(vaultOwner);
-    //             });
-    //         })
-    //     })
+                    expect(vaults).toContain(vaultObject?.objectId);
+                    expect(owner).toBe(vaultOwner);
+                    expect(admins).toContain(vaultOwner);
+                });
+            })
+        })
 
-    //     describe('withdraw', () => {
-    //         let factoryObject: any;
-    //         let feesObject: any;
-    //         let vaultObject: any;
+        describe('withdraw', () => {
+            let factoryObject: any;
+            let feesObject: any;
+            let vaultObject: any;
 
-    //         let receivingCoin: any;
-    //         let sendingCoin: any;
+            let receivingCoin: any;
+            let sendingCoin: any;
             
-    //         const eventId: number = 1;
-    //         const userCount: number = 3;
+            const eventId: number = 1;
+            const userCount: number = 3;
 
-    //         let redeemData1: any;
+            let redeemData1: any;
 
-    //         beforeEach(async () => {
-    //             const tx = new Transaction();
+            beforeEach(async () => {
+                const tx = new Transaction();
     
-    //             tx.moveCall({
-    //                 target: `${VAULT_PACKAGE_ID}::factory::create_factory`,
-    //                 arguments: [tx.pure.address(sender)],
-    //             });
+                tx.moveCall({
+                    target: `${VAULT_PACKAGE_ID}::factory::create_factory`,
+                    arguments: [tx.pure.address(sender)],
+                });
 
-    //             const result = await sendTransaction(client, keypair, tx);
+                const result = await sendTransaction(client, keypair, tx);
 
-    //             factoryObject = result.objectChanges?.find(
-    //                 (change) =>
-    //                     change.type === 'created' &&
-    //                     change.objectType.includes('::factory::Factory')
-    //             );
+                factoryObject = result.objectChanges?.find(
+                    (change) =>
+                        change.type === 'created' &&
+                        change.objectType.includes('::factory::Factory')
+                );
 
-    //             feesObject = result.objectChanges?.find(
-    //                 (change) =>
-    //                     change.type === 'created' &&
-    //                     change.objectType.includes('::fees::Fees')
-    //             );
+                feesObject = result.objectChanges?.find(
+                    (change) =>
+                        change.type === 'created' &&
+                        change.objectType.includes('::fees::Fees')
+                );
 
-    //             const setFeeTx = new Transaction();
+                const setFeeTx = new Transaction();
 
-    //             setFeeTx.moveCall({
-    //                 target: `${VAULT_PACKAGE_ID}::factory::set_fee`,
-    //                 arguments: [
-    //                     setFeeTx.sharedObjectRef({
-    //                         objectId: factoryObject.objectId,
-    //                         initialSharedVersion: factoryObject.version,
-    //                         mutable: true,
-    //                     }),
-    //                     setFeeTx.sharedObjectRef({
-    //                         objectId: feesObject.objectId,
-    //                         initialSharedVersion: feesObject.version,
-    //                         mutable: true,
-    //                     }),
-    //                     setFeeTx.pure.u64(fee),
-    //                     setFeeTx.pure.u64(ownerReward),
-    //                 ],
-    //             });
+                setFeeTx.moveCall({
+                    target: `${VAULT_PACKAGE_ID}::factory::set_fee`,
+                    arguments: [
+                        setFeeTx.sharedObjectRef({
+                            objectId: factoryObject.objectId,
+                            initialSharedVersion: factoryObject.version,
+                            mutable: true,
+                        }),
+                        setFeeTx.sharedObjectRef({
+                            objectId: feesObject.objectId,
+                            initialSharedVersion: feesObject.version,
+                            mutable: true,
+                        }),
+                        setFeeTx.pure.u64(fee),
+                        setFeeTx.pure.u64(ownerReward),
+                    ],
+                });
 
-    //             await sendTransaction(client, keypair, setFeeTx);
+                await sendTransaction(client, keypair, setFeeTx);
 
-    //             const createVaultTx = new Transaction();
+                const createVaultTx = new Transaction();
     
-    //             createVaultTx.moveCall({
-    //                 target: `${VAULT_PACKAGE_ID}::factory::create_vault`,
-    //                 arguments: [
-    //                     createVaultTx.sharedObjectRef({
-    //                         objectId: factoryObject.objectId,
-    //                         initialSharedVersion: factoryObject.version,
-    //                         mutable: true,
-    //                     }),
-    //                     createVaultTx.pure.address(sender),
-    //                 ],
-    //             });
+                createVaultTx.moveCall({
+                    target: `${VAULT_PACKAGE_ID}::factory::create_vault`,
+                    arguments: [
+                        createVaultTx.sharedObjectRef({
+                            objectId: factoryObject.objectId,
+                            initialSharedVersion: factoryObject.version,
+                            mutable: true,
+                        }),
+                        createVaultTx.pure.address(sender),
+                    ],
+                });
 
-    //             const createVaultResult = await sendTransaction(client, keypair, createVaultTx);
+                const createVaultResult = await sendTransaction(client, keypair, createVaultTx);
 
-    //             vaultObject = createVaultResult.objectChanges?.find(
-    //                 (change) =>
-    //                     change.type === 'created' &&
-    //                     change.objectType.includes('::vault::Vault')
-    //             );
+                vaultObject = createVaultResult.objectChanges?.find(
+                    (change) =>
+                        change.type === 'created' &&
+                        change.objectType.includes('::vault::Vault')
+                );
 
-    //             receivingCoin = await mintToken(client, keypair, 100_000_000, sender, TREASURY_CAP_A_ID, `${VAULT_PACKAGE_ID}::token_a::mint`);
-    //             sendingCoin = await mintToken(client, keypair, 500_000_000, sender, TREASURY_CAP_B_ID, `${VAULT_PACKAGE_ID}::token_b::mint`);
+                receivingCoin = await mintToken(client, keypair, 100_000_000, sender, TREASURY_CAP_A_ID, `${VAULT_PACKAGE_ID}::token_a::mint`);
+                sendingCoin = await mintToken(client, keypair, 500_000_000, sender, TREASURY_CAP_B_ID, `${VAULT_PACKAGE_ID}::token_b::mint`);
 
-    //             const { receivingCoin: userReceivingCoin1, sendingCoin: userSendingCoin1 } = await createMockAccount(client, keypair, mock_user_1);
+                const { receivingCoin: userReceivingCoin1, sendingCoin: userSendingCoin1 } = await createMockAccount(client, keypair, mock_user_1);
 
-    //             const now = BigInt(Date.now());
-    //             const entries: RedemptionParams[] = [
-    //                 { index: 0, timestamp: now, receipient: mock_user_1, receiving_amount: 1000n, sending_amount: 500n },
-    //                 { index: 1, timestamp: now, receipient: mock_user_2, receiving_amount: 2000n, sending_amount: 0n   },
-    //                 { index: 2, timestamp: now, receipient: mock_user_3, receiving_amount: 0n,    sending_amount: 100n },
-    //             ];
+                const now = BigInt(Date.now());
+                const entries: RedemptionParams[] = [
+                    { index: 0, timestamp: now, receipient: mock_user_1, receiving_amount: 1000n, sending_amount: 500n },
+                    { index: 1, timestamp: now, receipient: mock_user_2, receiving_amount: 2000n, sending_amount: 0n   },
+                    { index: 2, timestamp: now, receipient: mock_user_3, receiving_amount: 0n,    sending_amount: 100n },
+                ];
 
-    //             const { root: merkleRoot, proofsByIndex } = computeMerkleRootAndProofs(entries);
+                const { root: merkleRoot, proofsByIndex } = computeMerkleRootAndProofs(entries);
 
-    //             redeemData1 = {
-    //                 index: entries[0].index,
-    //                 timestamp: entries[0].timestamp,
-    //                 receipient: entries[0].receipient,
-    //                 receiving_amount: entries[0].receiving_amount,
-    //                 sending_amount: entries[0].sending_amount,
-    //                 proof: proofsByIndex[0],
-    //             };
+                redeemData1 = {
+                    index: entries[0].index,
+                    timestamp: entries[0].timestamp,
+                    receipient: entries[0].receipient,
+                    receiving_amount: entries[0].receiving_amount,
+                    sending_amount: entries[0].sending_amount,
+                    proof: proofsByIndex[0],
+                };
 
-    //             const setAdminsTx = new Transaction();
+                const setAdminsTx = new Transaction();
     
-    //             setAdminsTx.moveCall({
-    //                 target: `${VAULT_PACKAGE_ID}::vault::set_admins`,
-    //                 arguments: [
-    //                     setAdminsTx.sharedObjectRef({
-    //                         objectId: vaultObject.objectId,
-    //                         initialSharedVersion: vaultObject.version,
-    //                         mutable: true,
-    //                     }),
-    //                     setAdminsTx.pure.vector("address", [admin]),
-    //                 ],
-    //             });
+                setAdminsTx.moveCall({
+                    target: `${VAULT_PACKAGE_ID}::vault::set_admins`,
+                    arguments: [
+                        setAdminsTx.sharedObjectRef({
+                            objectId: vaultObject.objectId,
+                            initialSharedVersion: vaultObject.version,
+                            mutable: true,
+                        }),
+                        setAdminsTx.pure.vector("address", [admin]),
+                    ],
+                });
 
-    //             await sendTransaction(client, keypair, setAdminsTx);
+                await sendTransaction(client, keypair, setAdminsTx);
 
-    //             const createEventTx = new Transaction();
+                const createEventTx = new Transaction();
 
-    //             createEventTx.moveCall({
-    //                 target: `${VAULT_PACKAGE_ID}::vault::create_event`,
-    //                 arguments: [
-    //                     createEventTx.sharedObjectRef({
-    //                         objectId: vaultObject.objectId,
-    //                         initialSharedVersion: vaultObject.version,
-    //                         mutable: true,
-    //                     }),
-    //                     createEventTx.pure.u64(eventId),
-    //                     createEventTx.pure.u16(userCount),
-    //                     createEventTx.pure.vector("u8", merkleRoot),
-    //                     createEventTx.object(receivingCoin.objectId),
-    //                     createEventTx.object(sendingCoin.objectId),
-    //                 ],
-    //                 typeArguments: [
-    //                     TOKEN_A,
-    //                     TOKEN_B,
-    //                 ],
-    //             });
+                createEventTx.moveCall({
+                    target: `${VAULT_PACKAGE_ID}::vault::create_event`,
+                    arguments: [
+                        createEventTx.sharedObjectRef({
+                            objectId: vaultObject.objectId,
+                            initialSharedVersion: vaultObject.version,
+                            mutable: true,
+                        }),
+                        createEventTx.pure.u64(eventId),
+                        createEventTx.pure.u16(userCount),
+                        createEventTx.pure.vector("u8", merkleRoot),
+                        createEventTx.object(receivingCoin.objectId),
+                        createEventTx.object(sendingCoin.objectId),
+                    ],
+                    typeArguments: [
+                        TOKEN_A,
+                        TOKEN_B,
+                    ],
+                });
 
-    //             await sendTransaction(client, keypair, createEventTx);
+                await sendTransaction(client, keypair, createEventTx);
 
-    //             const redeemTx = new Transaction();
-    //             const feeCoin = redeemTx.splitCoins(redeemTx.gas, [redeemTx.pure.u64(10_000_000)]);
+                const redeemTx = new Transaction();
+                const feeCoin = redeemTx.splitCoins(redeemTx.gas, [redeemTx.pure.u64(10_000_000)]);
 
-    //             redeemTx.moveCall({
-    //                 target: `${VAULT_PACKAGE_ID}::vault::redeem`,
-    //                 arguments: [
-    //                     redeemTx.sharedObjectRef({
-    //                       objectId: vaultObject.objectId,
-    //                       initialSharedVersion: vaultObject.version,
-    //                       mutable: true,
-    //                     }),
-    //                     redeemTx.sharedObjectRef({
-    //                         objectId: feesObject.objectId,
-    //                         initialSharedVersion: feesObject.version,
-    //                         mutable: true,
-    //                     }),
-    //                     // clock
-    //                     redeemTx.object('0x6'),
-    //                     redeemTx.pure.u64(eventId),
-    //                     redeemTx.pure.u16(redeemData1.index),
-    //                     redeemTx.pure.u64(Number(redeemData1.timestamp)),
-    //                     redeemTx.pure.address(redeemData1.receipient),
-    //                     redeemTx.pure.u64(Number(redeemData1.receiving_amount)),
-    //                     redeemTx.pure.u64(Number(redeemData1.sending_amount)),
-    //                     redeemTx.pure.vector('vector<u8>', redeemData1.proof),
-    //                     redeemTx.object(userSendingCoin1.objectId),
-    //                     feeCoin,
-    //                 ],
-    //                 typeArguments: [
-    //                     TOKEN_A,
-    //                     TOKEN_B,
-    //                 ],
-    //             });
+                redeemTx.moveCall({
+                    target: `${VAULT_PACKAGE_ID}::vault::redeem`,
+                    arguments: [
+                        redeemTx.sharedObjectRef({
+                          objectId: vaultObject.objectId,
+                          initialSharedVersion: vaultObject.version,
+                          mutable: true,
+                        }),
+                        redeemTx.sharedObjectRef({
+                            objectId: feesObject.objectId,
+                            initialSharedVersion: feesObject.version,
+                            mutable: true,
+                        }),
+                        // clock
+                        redeemTx.object('0x6'),
+                        redeemTx.pure.u64(eventId),
+                        redeemTx.pure.u16(redeemData1.index),
+                        redeemTx.pure.u64(Number(redeemData1.timestamp)),
+                        redeemTx.pure.address(redeemData1.receipient),
+                        redeemTx.pure.u64(Number(redeemData1.receiving_amount)),
+                        redeemTx.pure.u64(Number(redeemData1.sending_amount)),
+                        redeemTx.pure.vector('vector<u8>', redeemData1.proof),
+                        redeemTx.object(userSendingCoin1.objectId),
+                        feeCoin,
+                    ],
+                    typeArguments: [
+                        TOKEN_A,
+                        TOKEN_B,
+                    ],
+                });
 
-    //             await sendTransaction(client, mock_user_1_keypair, redeemTx);
-    //         }, 30_000);
+                await sendTransaction(client, mock_user_1_keypair, redeemTx);
+            }, 30_000);
             
-    //         describe('success', () => {
-    //             it('admin withdraw owner reward', async () => {
-    //                 const amountToWithdraw = await getRemainingFeeBalance(client, factoryObject, feesObject);
-    //                 const receiverBalanceBefore = await getBalance(client, mock_user_1, SUI);
+            describe('success', () => {
+                it('admin withdraw owner reward', async () => {
+                    const amountToWithdraw = await getRemainingFeeBalance(client, factoryObject, feesObject);
+                    const receiverBalanceBefore = await getBalance(client, mock_user_1, SUI);
 
-    //                 const tx = new Transaction();
+                    const tx = new Transaction();
 
-    //                 tx.moveCall({
-    //                     target: `${VAULT_PACKAGE_ID}::factory::withdraw`,
-    //                     arguments: [
-    //                         tx.sharedObjectRef({
-    //                           objectId: factoryObject.objectId,
-    //                           initialSharedVersion: factoryObject.version,
-    //                           mutable: true,
-    //                         }),
-    //                         tx.sharedObjectRef({
-    //                           objectId: feesObject.objectId,
-    //                           initialSharedVersion: feesObject.version,
-    //                           mutable: true,
-    //                         }),
-    //                         tx.pure.address(mock_user_1),
-    //                         tx.pure.u64(Number(amountToWithdraw)),
-    //                     ],
-    //                 });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::factory::withdraw`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: factoryObject.objectId,
+                              initialSharedVersion: factoryObject.version,
+                              mutable: true,
+                            }),
+                            tx.sharedObjectRef({
+                              objectId: feesObject.objectId,
+                              initialSharedVersion: feesObject.version,
+                              mutable: true,
+                            }),
+                            tx.pure.address(mock_user_1),
+                            tx.pure.u64(Number(amountToWithdraw)),
+                        ],
+                    });
 
-    //                 await sendTransaction(client, keypair, tx);
+                    await sendTransaction(client, keypair, tx);
 
-    //                 const remainingFeeBalance = await getRemainingFeeBalance(client, factoryObject, feesObject);
-    //                 const receiverBalanceAfter = await getBalance(client, mock_user_1, SUI);
+                    const remainingFeeBalance = await getRemainingFeeBalance(client, factoryObject, feesObject);
+                    const receiverBalanceAfter = await getBalance(client, mock_user_1, SUI);
 
-    //                 expect(remainingFeeBalance).toBe(0);
+                    expect(remainingFeeBalance).toBe(0);
 
-    //                 const delta = receiverBalanceAfter - receiverBalanceBefore;
-    //                 expect(delta).toBe(amountToWithdraw);
-    //             });
-    //         })
+                    const delta = receiverBalanceAfter - receiverBalanceBefore;
+                    expect(delta).toBe(amountToWithdraw);
+                });
+            })
     
-    //         describe('fail', () => {
-    //             it('non-owner caller', async () => {
-    //                 const amountToWithdraw = await getRemainingFeeBalance(client, factoryObject, feesObject) ;
+            describe('fail', () => {
+                it('non-owner caller', async () => {
+                    const amountToWithdraw = await getRemainingFeeBalance(client, factoryObject, feesObject) ;
 
-    //                 const tx = new Transaction();
+                    const tx = new Transaction();
 
-    //                 tx.moveCall({
-    //                     target: `${VAULT_PACKAGE_ID}::factory::withdraw`,
-    //                     arguments: [
-    //                         tx.sharedObjectRef({
-    //                           objectId: factoryObject.objectId,
-    //                           initialSharedVersion: factoryObject.version,
-    //                           mutable: true,
-    //                         }),
-    //                         tx.sharedObjectRef({
-    //                           objectId: feesObject.objectId,
-    //                           initialSharedVersion: feesObject.version,
-    //                           mutable: true,
-    //                         }),
-    //                         tx.pure.address(sender),
-    //                         tx.pure.u64(Number(amountToWithdraw)),
-    //                     ],
-    //                 });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::factory::withdraw`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: factoryObject.objectId,
+                              initialSharedVersion: factoryObject.version,
+                              mutable: true,
+                            }),
+                            tx.sharedObjectRef({
+                              objectId: feesObject.objectId,
+                              initialSharedVersion: feesObject.version,
+                              mutable: true,
+                            }),
+                            tx.pure.address(sender),
+                            tx.pure.u64(Number(amountToWithdraw)),
+                        ],
+                    });
 
-    //                 const result = await sendTransaction(client, mock_user_1_keypair, tx);
+                    const result = await sendTransaction(client, mock_user_1_keypair, tx);
 
-    //                 expect(result.effects?.status.status).toBe('failure');
-    //                 expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_OWNABLE_INVALID_OWNER);
-    //             });
-    //         })
-    //     })
-    // })
+                    expect(result.effects?.status.status).toBe('failure');
+                    expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_OWNABLE_INVALID_OWNER);
+                });
+            })
+        })
+    })
 
     describe('Module Vault', () => {
         let factoryObject: any;
@@ -838,441 +838,441 @@ describe('Main Flow', () => {
             );
         })
 
-        // describe('transfer_ownership', () => {
-        //     describe('success', () => {
-        //         it('should transfer ownership', async () => {
-        //             const new_owner_keypair = Ed25519Keypair.generate();
-        //             const new_owner= new_owner_keypair.getPublicKey().toSuiAddress();
+        describe('transfer_ownership', () => {
+            describe('success', () => {
+                it('should transfer ownership', async () => {
+                    const new_owner_keypair = Ed25519Keypair.generate();
+                    const new_owner= new_owner_keypair.getPublicKey().toSuiAddress();
     
-        //             const tx = new Transaction();
+                    const tx = new Transaction();
     
-        //             tx.moveCall({
-        //                 target: `${VAULT_PACKAGE_ID}::vault::transfer_ownership`,
-        //                 arguments: [
-        //                     tx.sharedObjectRef({
-        //                       objectId: vaultObject.objectId,
-        //                       initialSharedVersion: vaultObject.version,
-        //                       mutable: true,
-        //                     }),
-        //                     tx.pure.address(new_owner),
-        //                 ],
-        //             });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::transfer_ownership`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: vaultObject.objectId,
+                              initialSharedVersion: vaultObject.version,
+                              mutable: true,
+                            }),
+                            tx.pure.address(new_owner),
+                        ],
+                    });
 
-        //             await sendTransaction(client, keypair, tx);
+                    await sendTransaction(client, keypair, tx);
     
-        //             const owner = await getOwner(client, vaultObject, `${VAULT_PACKAGE_ID}::vault::owner`);
-        //             const pending_owner = await getPendingOwner(client, vaultObject, `${VAULT_PACKAGE_ID}::vault::pending_owner`);
+                    const owner = await getOwner(client, vaultObject, `${VAULT_PACKAGE_ID}::vault::owner`);
+                    const pending_owner = await getPendingOwner(client, vaultObject, `${VAULT_PACKAGE_ID}::vault::pending_owner`);
     
-        //             expect(owner).toBe(sender);
-        //             expect(pending_owner).toBe(new_owner);
-        //         });
-        //     })
+                    expect(owner).toBe(sender);
+                    expect(pending_owner).toBe(new_owner);
+                });
+            })
     
-        //     describe('fail', () => {
-        //         it('non-owner sender', async () => {
-        //             const fake_keypair = Ed25519Keypair.generate();
-        //             const fake_sender = fake_keypair.getPublicKey().toSuiAddress();
+            describe('fail', () => {
+                it('non-owner sender', async () => {
+                    const fake_keypair = Ed25519Keypair.generate();
+                    const fake_sender = fake_keypair.getPublicKey().toSuiAddress();
     
-        //             await requestSuiFromFaucetV2({ host, recipient: fake_sender });
+                    await requestSuiFromFaucetV2({ host, recipient: fake_sender });
                     
-        //             const tx = new Transaction();
+                    const tx = new Transaction();
     
-        //             tx.moveCall({
-        //                 target: `${VAULT_PACKAGE_ID}::vault::transfer_ownership`,
-        //                 arguments: [
-        //                     tx.sharedObjectRef({
-        //                       objectId: vaultObject.objectId,
-        //                       initialSharedVersion: vaultObject.version,
-        //                       mutable: true,
-        //                     }),
-        //                     tx.pure.address(fake_sender),
-        //                 ],
-        //             });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::transfer_ownership`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: vaultObject.objectId,
+                              initialSharedVersion: vaultObject.version,
+                              mutable: true,
+                            }),
+                            tx.pure.address(fake_sender),
+                        ],
+                    });
     
-        //             const result = await sendTransaction(client, fake_keypair, tx);
+                    const result = await sendTransaction(client, fake_keypair, tx);
     
-        //             expect(result.effects?.status.status).toBe('failure')
-        //             expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_OWNABLE_INVALID_OWNER);
-        //         });
-        //     })
-        // })
+                    expect(result.effects?.status.status).toBe('failure')
+                    expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_OWNABLE_INVALID_OWNER);
+                });
+            })
+        })
     
-        // describe('accept_ownership', () => {
-        //     let new_owner_keypair: any;
-        //     let new_owner: any;
+        describe('accept_ownership', () => {
+            let new_owner_keypair: any;
+            let new_owner: any;
     
-        //     beforeEach(async () => {
-        //         new_owner_keypair = Ed25519Keypair.generate();
-        //         new_owner= new_owner_keypair.getPublicKey().toSuiAddress();
+            beforeEach(async () => {
+                new_owner_keypair = Ed25519Keypair.generate();
+                new_owner= new_owner_keypair.getPublicKey().toSuiAddress();
     
-        //         await requestSuiFromFaucetV2({ host, recipient: new_owner });
+                await requestSuiFromFaucetV2({ host, recipient: new_owner });
     
-        //         const tx = new Transaction();
+                const tx = new Transaction();
     
-        //         tx.moveCall({
-        //             target: `${VAULT_PACKAGE_ID}::vault::transfer_ownership`,
-        //             arguments: [
-        //                 tx.sharedObjectRef({
-        //                   objectId: vaultObject.objectId,
-        //                   initialSharedVersion: vaultObject.version,
-        //                   mutable: true,
-        //                 }),
-        //                 tx.pure.address(new_owner),
-        //             ],
-        //         });
+                tx.moveCall({
+                    target: `${VAULT_PACKAGE_ID}::vault::transfer_ownership`,
+                    arguments: [
+                        tx.sharedObjectRef({
+                          objectId: vaultObject.objectId,
+                          initialSharedVersion: vaultObject.version,
+                          mutable: true,
+                        }),
+                        tx.pure.address(new_owner),
+                    ],
+                });
     
-        //         await sendTransaction(client, keypair, tx);
-        //     });
+                await sendTransaction(client, keypair, tx);
+            });
             
-        //     describe('success', () => {
-        //         it('should accept ownership', async () => {
-        //             const tx = new Transaction();
+            describe('success', () => {
+                it('should accept ownership', async () => {
+                    const tx = new Transaction();
     
-        //             tx.moveCall({
-        //                 target: `${VAULT_PACKAGE_ID}::vault::accept_ownership`,
-        //                 arguments: [
-        //                     tx.sharedObjectRef({
-        //                       objectId: vaultObject.objectId,
-        //                       initialSharedVersion: vaultObject.version,
-        //                       mutable: true,
-        //                     }),
-        //                 ],
-        //             });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::accept_ownership`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: vaultObject.objectId,
+                              initialSharedVersion: vaultObject.version,
+                              mutable: true,
+                            }),
+                        ],
+                    });
     
-        //             await sendTransaction(client, new_owner_keypair, tx);
+                    await sendTransaction(client, new_owner_keypair, tx);
     
-        //             const owner = await getOwner(client, vaultObject, `${VAULT_PACKAGE_ID}::vault::owner`);
-        //             const pending_owner = await getPendingOwner(client, vaultObject, `${VAULT_PACKAGE_ID}::vault::pending_owner`);
+                    const owner = await getOwner(client, vaultObject, `${VAULT_PACKAGE_ID}::vault::owner`);
+                    const pending_owner = await getPendingOwner(client, vaultObject, `${VAULT_PACKAGE_ID}::vault::pending_owner`);
     
-        //             expect(owner).toBe(new_owner);
-        //             expect(pending_owner).toBe(ZERO_ADDRESS);
-        //         });
-        //     })
+                    expect(owner).toBe(new_owner);
+                    expect(pending_owner).toBe(ZERO_ADDRESS);
+                });
+            })
     
-        //     describe('fail', () => {
-        //         it('non-pending owner sender', async () => {
-        //             const fake_keypair = Ed25519Keypair.generate();
-        //             const fake_sender = fake_keypair.getPublicKey().toSuiAddress();
+            describe('fail', () => {
+                it('non-pending owner sender', async () => {
+                    const fake_keypair = Ed25519Keypair.generate();
+                    const fake_sender = fake_keypair.getPublicKey().toSuiAddress();
     
-        //             await requestSuiFromFaucetV2({ host, recipient: fake_sender });
+                    await requestSuiFromFaucetV2({ host, recipient: fake_sender });
                     
-        //             const tx = new Transaction();
+                    const tx = new Transaction();
     
-        //             tx.moveCall({
-        //                 target: `${VAULT_PACKAGE_ID}::vault::accept_ownership`,
-        //                 arguments: [
-        //                     tx.sharedObjectRef({
-        //                       objectId: vaultObject.objectId,
-        //                       initialSharedVersion: vaultObject.version,
-        //                       mutable: true,
-        //                     }),
-        //                 ],
-        //             });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::accept_ownership`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: vaultObject.objectId,
+                              initialSharedVersion: vaultObject.version,
+                              mutable: true,
+                            }),
+                        ],
+                    });
     
-        //             const result = await sendTransaction(client, fake_keypair, tx);
+                    const result = await sendTransaction(client, fake_keypair, tx);
     
-        //             expect(result.effects?.status.status).toBe('failure')
-        //             expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_OWNABLE_INVALID_PENDING_OWNER);
-        //         });
-        //     })
-        // })
+                    expect(result.effects?.status.status).toBe('failure')
+                    expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_OWNABLE_INVALID_PENDING_OWNER);
+                });
+            })
+        })
 
-        // describe('set_admins', () => {
-        //     const admins = [
-        //         '0x0000000000000000000000000000000000000000000000000000000000000001',
-        //         '0x0000000000000000000000000000000000000000000000000000000000000002',
-        //         '0x0000000000000000000000000000000000000000000000000000000000000003'
-        //     ];
+        describe('set_admins', () => {
+            const admins = [
+                '0x0000000000000000000000000000000000000000000000000000000000000001',
+                '0x0000000000000000000000000000000000000000000000000000000000000002',
+                '0x0000000000000000000000000000000000000000000000000000000000000003'
+            ];
     
-        //     describe('success', () => {
-        //         it('should accept ownership', async () => {
-        //             const tx = new Transaction();
+            describe('success', () => {
+                it('should accept ownership', async () => {
+                    const tx = new Transaction();
     
-        //             tx.moveCall({
-        //                 target: `${VAULT_PACKAGE_ID}::vault::set_admins`,
-        //                 arguments: [
-        //                     tx.sharedObjectRef({
-        //                       objectId: vaultObject.objectId,
-        //                       initialSharedVersion: vaultObject.version,
-        //                       mutable: true,
-        //                     }),
-        //                     tx.pure.vector("address", admins),
-        //                 ],
-        //             });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::set_admins`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: vaultObject.objectId,
+                              initialSharedVersion: vaultObject.version,
+                              mutable: true,
+                            }),
+                            tx.pure.vector("address", admins),
+                        ],
+                    });
     
-        //             await sendTransaction(client, keypair, tx);
+                    await sendTransaction(client, keypair, tx);
 
-        //             const resultAdmins = await getAdmins(client, vaultObject, `${VAULT_PACKAGE_ID}::vault::admins`);
+                    const resultAdmins = await getAdmins(client, vaultObject, `${VAULT_PACKAGE_ID}::vault::admins`);
 
-        //             expect(resultAdmins).toEqual(admins);
-        //         });
-        //     })
+                    expect(resultAdmins).toEqual(admins);
+                });
+            })
     
-        //     describe('fail', () => {
-        //         it('non-owner sender', async () => {
-        //             const tx = new Transaction();
+            describe('fail', () => {
+                it('non-owner sender', async () => {
+                    const tx = new Transaction();
 
-        //             tx.moveCall({
-        //                 target: `${VAULT_PACKAGE_ID}::vault::set_admins`,
-        //                 arguments: [
-        //                     tx.sharedObjectRef({
-        //                       objectId: vaultObject.objectId,
-        //                       initialSharedVersion: vaultObject.version,
-        //                       mutable: true,
-        //                     }),
-        //                     tx.pure.vector("address", admins),
-        //                 ],
-        //             });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::set_admins`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: vaultObject.objectId,
+                              initialSharedVersion: vaultObject.version,
+                              mutable: true,
+                            }),
+                            tx.pure.vector("address", admins),
+                        ],
+                    });
     
-        //             const result = await sendTransaction(client, fake_keypair, tx);
+                    const result = await sendTransaction(client, fake_keypair, tx);
     
-        //             expect(result.effects?.status.status).toBe('failure')
-        //             expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_OWNABLE_INVALID_OWNER);
-        //         });
-        //     })
-        // })
+                    expect(result.effects?.status.status).toBe('failure')
+                    expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_OWNABLE_INVALID_OWNER);
+                });
+            })
+        })
 
-        // describe('create_event', () => {
-        //     let receivingCoin: any;
-        //     let sendingCoin: any;
+        describe('create_event', () => {
+            let receivingCoin: any;
+            let sendingCoin: any;
             
-        //     const eventId: number = 1;
-        //     const userCount: number = 100;
-        //     const merkleRoot: Uint8Array = new Uint8Array(32).fill(0);
+            const eventId: number = 1;
+            const userCount: number = 100;
+            const merkleRoot: Uint8Array = new Uint8Array(32).fill(0);
 
-        //     beforeEach(async () => {
-        //         receivingCoin = await mintToken(client, keypair, 100_000_000, sender, TREASURY_CAP_A_ID, `${VAULT_PACKAGE_ID}::token_a::mint`);
-        //         sendingCoin = await mintToken(client, keypair, 500_000_000, sender, TREASURY_CAP_B_ID, `${VAULT_PACKAGE_ID}::token_b::mint`);
+            beforeEach(async () => {
+                receivingCoin = await mintToken(client, keypair, 100_000_000, sender, TREASURY_CAP_A_ID, `${VAULT_PACKAGE_ID}::token_a::mint`);
+                sendingCoin = await mintToken(client, keypair, 500_000_000, sender, TREASURY_CAP_B_ID, `${VAULT_PACKAGE_ID}::token_b::mint`);
 
-        //         const tx = new Transaction();
+                const tx = new Transaction();
     
-        //         tx.moveCall({
-        //             target: `${VAULT_PACKAGE_ID}::vault::set_admins`,
-        //             arguments: [
-        //                 tx.sharedObjectRef({
-        //                     objectId: vaultObject.objectId,
-        //                     initialSharedVersion: vaultObject.version,
-        //                     mutable: true,
-        //                 }),
-        //                 tx.pure.vector("address", [admin]),
-        //             ],
-        //         });
+                tx.moveCall({
+                    target: `${VAULT_PACKAGE_ID}::vault::set_admins`,
+                    arguments: [
+                        tx.sharedObjectRef({
+                            objectId: vaultObject.objectId,
+                            initialSharedVersion: vaultObject.version,
+                            mutable: true,
+                        }),
+                        tx.pure.vector("address", [admin]),
+                    ],
+                });
 
-        //         await sendTransaction(client, keypair, tx);
-        //     });
+                await sendTransaction(client, keypair, tx);
+            });
             
-        //     describe('success', () => {
-        //         it('owner create event', async () => {
-        //             const tx = new Transaction();
+            describe('success', () => {
+                it('owner create event', async () => {
+                    const tx = new Transaction();
 
-        //             tx.moveCall({
-        //                 target: `${VAULT_PACKAGE_ID}::vault::create_event`,
-        //                 arguments: [
-        //                     tx.sharedObjectRef({
-        //                       objectId: vaultObject.objectId,
-        //                       initialSharedVersion: vaultObject.version,
-        //                       mutable: true,
-        //                     }),
-        //                     tx.pure.u64(eventId),
-        //                     tx.pure.u16(userCount),
-        //                     tx.pure.vector("u8", merkleRoot),
-        //                     tx.object(receivingCoin.objectId),
-        //                     tx.object(sendingCoin.objectId),
-        //                 ],
-        //                 typeArguments: [
-        //                     TOKEN_A,
-        //                     TOKEN_B,
-        //                 ],
-        //             });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::create_event`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: vaultObject.objectId,
+                              initialSharedVersion: vaultObject.version,
+                              mutable: true,
+                            }),
+                            tx.pure.u64(eventId),
+                            tx.pure.u16(userCount),
+                            tx.pure.vector("u8", merkleRoot),
+                            tx.object(receivingCoin.objectId),
+                            tx.object(sendingCoin.objectId),
+                        ],
+                        typeArguments: [
+                            TOKEN_A,
+                            TOKEN_B,
+                        ],
+                    });
     
-        //             await sendTransaction(client, keypair, tx);
+                    await sendTransaction(client, keypair, tx);
 
-        //             const resultEventInfo = await getEventInfo(client, vaultObject, eventId);
+                    const resultEventInfo = await getEventInfo(client, vaultObject, eventId);
 
-        //             expect(resultEventInfo.merkleRoot).toEqual(merkleRoot);
-        //             expect(resultEventInfo.receivingType).toEqual(TOKEN_A);
-        //             expect(resultEventInfo.sendingType).toEqual(TOKEN_B);
-        //             expect(resultEventInfo.isActive).toEqual(true);
-        //             expect(resultEventInfo.redemptions).toEqual(Array(userCount).fill(false));
-        //         });
+                    expect(resultEventInfo.merkleRoot).toEqual(merkleRoot);
+                    expect(resultEventInfo.receivingType).toEqual(TOKEN_A);
+                    expect(resultEventInfo.sendingType).toEqual(TOKEN_B);
+                    expect(resultEventInfo.isActive).toEqual(true);
+                    expect(resultEventInfo.redemptions).toEqual(Array(userCount).fill(false));
+                });
 
-        //         it('admin create event', async () => {
-        //             const transferObjectCoinTx = new Transaction();
+                it('admin create event', async () => {
+                    const transferObjectCoinTx = new Transaction();
 
-        //             transferObjectCoinTx.transferObjects(
-        //                 [
-        //                     transferObjectCoinTx.object(receivingCoin.objectId),
-        //                     transferObjectCoinTx.object(sendingCoin.objectId)
-        //                 ],
-        //                 transferObjectCoinTx.pure.address(admin)
-        //             );
+                    transferObjectCoinTx.transferObjects(
+                        [
+                            transferObjectCoinTx.object(receivingCoin.objectId),
+                            transferObjectCoinTx.object(sendingCoin.objectId)
+                        ],
+                        transferObjectCoinTx.pure.address(admin)
+                    );
 
-        //             await sendTransaction(client, keypair, transferObjectCoinTx);
+                    await sendTransaction(client, keypair, transferObjectCoinTx);
 
-        //             const createEventTx = new Transaction();
+                    const createEventTx = new Transaction();
 
-        //             createEventTx.moveCall({
-        //                 target: `${VAULT_PACKAGE_ID}::vault::create_event`,
-        //                 arguments: [
-        //                     createEventTx.sharedObjectRef({
-        //                       objectId: vaultObject.objectId,
-        //                       initialSharedVersion: vaultObject.version,
-        //                       mutable: true,
-        //                     }),
-        //                     createEventTx.pure.u64(eventId),
-        //                     createEventTx.pure.u16(userCount),
-        //                     createEventTx.pure.vector("u8", merkleRoot),
-        //                     createEventTx.object(receivingCoin.objectId),
-        //                     createEventTx.object(sendingCoin.objectId),
-        //                 ],
-        //                 typeArguments: [
-        //                     TOKEN_A,
-        //                     TOKEN_B,
-        //                 ],
-        //             });
+                    createEventTx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::create_event`,
+                        arguments: [
+                            createEventTx.sharedObjectRef({
+                              objectId: vaultObject.objectId,
+                              initialSharedVersion: vaultObject.version,
+                              mutable: true,
+                            }),
+                            createEventTx.pure.u64(eventId),
+                            createEventTx.pure.u16(userCount),
+                            createEventTx.pure.vector("u8", merkleRoot),
+                            createEventTx.object(receivingCoin.objectId),
+                            createEventTx.object(sendingCoin.objectId),
+                        ],
+                        typeArguments: [
+                            TOKEN_A,
+                            TOKEN_B,
+                        ],
+                    });
     
-        //             await sendTransaction(client, admin_keypair, createEventTx);
+                    await sendTransaction(client, admin_keypair, createEventTx);
 
-        //             const resultEventInfo = await getEventInfo(client, vaultObject, eventId);
+                    const resultEventInfo = await getEventInfo(client, vaultObject, eventId);
 
-        //             expect(resultEventInfo.merkleRoot).toEqual(merkleRoot);
-        //             expect(resultEventInfo.receivingType).toEqual(TOKEN_A);
-        //             expect(resultEventInfo.sendingType).toEqual(TOKEN_B);
-        //             expect(resultEventInfo.isActive).toEqual(true);
-        //             expect(resultEventInfo.redemptions).toEqual(Array(userCount).fill(false));
-        //         });
-        //     })
+                    expect(resultEventInfo.merkleRoot).toEqual(merkleRoot);
+                    expect(resultEventInfo.receivingType).toEqual(TOKEN_A);
+                    expect(resultEventInfo.sendingType).toEqual(TOKEN_B);
+                    expect(resultEventInfo.isActive).toEqual(true);
+                    expect(resultEventInfo.redemptions).toEqual(Array(userCount).fill(false));
+                });
+            })
     
-        //     describe('fail', () => {
-        //         it('non-owner nor admin sender', async () => {
-        //             const transferObjectCoinTx = new Transaction();
+            describe('fail', () => {
+                it('non-owner nor admin sender', async () => {
+                    const transferObjectCoinTx = new Transaction();
 
-        //             transferObjectCoinTx.transferObjects(
-        //                 [
-        //                     transferObjectCoinTx.object(receivingCoin.objectId),
-        //                     transferObjectCoinTx.object(sendingCoin.objectId)
-        //                 ],
-        //                 transferObjectCoinTx.pure.address(fake_sender)
-        //             );
+                    transferObjectCoinTx.transferObjects(
+                        [
+                            transferObjectCoinTx.object(receivingCoin.objectId),
+                            transferObjectCoinTx.object(sendingCoin.objectId)
+                        ],
+                        transferObjectCoinTx.pure.address(fake_sender)
+                    );
 
-        //             await sendTransaction(client, keypair, transferObjectCoinTx);
+                    await sendTransaction(client, keypair, transferObjectCoinTx);
                     
-        //             const createEventTx = new Transaction();
+                    const createEventTx = new Transaction();
 
-        //             createEventTx.moveCall({
-        //                 target: `${VAULT_PACKAGE_ID}::vault::create_event`,
-        //                 arguments: [
-        //                     createEventTx.sharedObjectRef({
-        //                       objectId: vaultObject.objectId,
-        //                       initialSharedVersion: vaultObject.version,
-        //                       mutable: true,
-        //                     }),
-        //                     createEventTx.pure.u64(eventId),
-        //                     createEventTx.pure.u16(userCount),
-        //                     createEventTx.pure.vector("u8", merkleRoot),
-        //                     createEventTx.object(receivingCoin.objectId),
-        //                     createEventTx.object(sendingCoin.objectId),
-        //                 ],
-        //                 typeArguments: [
-        //                     TOKEN_A,
-        //                     TOKEN_B,
-        //                 ],
-        //             });
+                    createEventTx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::create_event`,
+                        arguments: [
+                            createEventTx.sharedObjectRef({
+                              objectId: vaultObject.objectId,
+                              initialSharedVersion: vaultObject.version,
+                              mutable: true,
+                            }),
+                            createEventTx.pure.u64(eventId),
+                            createEventTx.pure.u16(userCount),
+                            createEventTx.pure.vector("u8", merkleRoot),
+                            createEventTx.object(receivingCoin.objectId),
+                            createEventTx.object(sendingCoin.objectId),
+                        ],
+                        typeArguments: [
+                            TOKEN_A,
+                            TOKEN_B,
+                        ],
+                    });
     
-        //             const result = await sendTransaction(client, fake_keypair, createEventTx);
+                    const result = await sendTransaction(client, fake_keypair, createEventTx);
     
-        //             expect(result.effects?.status.status).toBe('failure')
-        //             expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_MUST_BE_OWNER_OR_ADMIN);
-        //         }, 30_000);
+                    expect(result.effects?.status.status).toBe('failure')
+                    expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_MUST_BE_OWNER_OR_ADMIN);
+                }, 30_000);
 
-        //         it('invalid merkle root', async () => {
-        //             const wrongMerkleRoot = merkleRoot.slice(1);
+                it('invalid merkle root', async () => {
+                    const wrongMerkleRoot = merkleRoot.slice(1);
 
-        //             const createEventTx = new Transaction();
+                    const createEventTx = new Transaction();
 
-        //             createEventTx.moveCall({
-        //                 target: `${VAULT_PACKAGE_ID}::vault::create_event`,
-        //                 arguments: [
-        //                     createEventTx.sharedObjectRef({
-        //                       objectId: vaultObject.objectId,
-        //                       initialSharedVersion: vaultObject.version,
-        //                       mutable: true,
-        //                     }),
-        //                     createEventTx.pure.u64(eventId),
-        //                     createEventTx.pure.u16(userCount),
-        //                     createEventTx.pure.vector("u8", wrongMerkleRoot),
-        //                     createEventTx.object(receivingCoin.objectId),
-        //                     createEventTx.object(sendingCoin.objectId),
-        //                 ],
-        //                 typeArguments: [
-        //                     TOKEN_A,
-        //                     TOKEN_B,
-        //                 ],
-        //             });
+                    createEventTx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::create_event`,
+                        arguments: [
+                            createEventTx.sharedObjectRef({
+                              objectId: vaultObject.objectId,
+                              initialSharedVersion: vaultObject.version,
+                              mutable: true,
+                            }),
+                            createEventTx.pure.u64(eventId),
+                            createEventTx.pure.u16(userCount),
+                            createEventTx.pure.vector("u8", wrongMerkleRoot),
+                            createEventTx.object(receivingCoin.objectId),
+                            createEventTx.object(sendingCoin.objectId),
+                        ],
+                        typeArguments: [
+                            TOKEN_A,
+                            TOKEN_B,
+                        ],
+                    });
     
-        //             const result = await sendTransaction(client, keypair, createEventTx);
+                    const result = await sendTransaction(client, keypair, createEventTx);
     
-        //             expect(result.effects?.status.status).toBe('failure')
-        //             expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_EVENT_INVALID_ROOT_LEN);
-        //         });
+                    expect(result.effects?.status.status).toBe('failure')
+                    expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_EVENT_INVALID_ROOT_LEN);
+                });
 
-        //         it('use existed event id', async () => {
-        //             const firstCreateEventTx = new Transaction();
+                it('use existed event id', async () => {
+                    const firstCreateEventTx = new Transaction();
 
-        //             firstCreateEventTx.moveCall({
-        //                 target: `${VAULT_PACKAGE_ID}::vault::create_event`,
-        //                 arguments: [
-        //                     firstCreateEventTx.sharedObjectRef({
-        //                       objectId: vaultObject.objectId,
-        //                       initialSharedVersion: vaultObject.version,
-        //                       mutable: true,
-        //                     }),
-        //                     firstCreateEventTx.pure.u64(eventId),
-        //                     firstCreateEventTx.pure.u16(userCount),
-        //                     firstCreateEventTx.pure.vector("u8", merkleRoot),
-        //                     firstCreateEventTx.object(receivingCoin.objectId),
-        //                     firstCreateEventTx.object(sendingCoin.objectId),
-        //                 ],
-        //                 typeArguments: [
-        //                     TOKEN_A,
-        //                     TOKEN_B,
-        //                 ],
-        //             });
+                    firstCreateEventTx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::create_event`,
+                        arguments: [
+                            firstCreateEventTx.sharedObjectRef({
+                              objectId: vaultObject.objectId,
+                              initialSharedVersion: vaultObject.version,
+                              mutable: true,
+                            }),
+                            firstCreateEventTx.pure.u64(eventId),
+                            firstCreateEventTx.pure.u16(userCount),
+                            firstCreateEventTx.pure.vector("u8", merkleRoot),
+                            firstCreateEventTx.object(receivingCoin.objectId),
+                            firstCreateEventTx.object(sendingCoin.objectId),
+                        ],
+                        typeArguments: [
+                            TOKEN_A,
+                            TOKEN_B,
+                        ],
+                    });
     
-        //             await sendTransaction(client, keypair, firstCreateEventTx);
+                    await sendTransaction(client, keypair, firstCreateEventTx);
 
-        //             receivingCoin = await mintToken(client, keypair, 100_000_000, sender, TREASURY_CAP_A_ID, `${VAULT_PACKAGE_ID}::token_a::mint`);
-        //             sendingCoin = await mintToken(client, keypair, 500_000_000, sender, TREASURY_CAP_B_ID, `${VAULT_PACKAGE_ID}::token_b::mint`);
+                    receivingCoin = await mintToken(client, keypair, 100_000_000, sender, TREASURY_CAP_A_ID, `${VAULT_PACKAGE_ID}::token_a::mint`);
+                    sendingCoin = await mintToken(client, keypair, 500_000_000, sender, TREASURY_CAP_B_ID, `${VAULT_PACKAGE_ID}::token_b::mint`);
 
-        //             const secondCreateEventTx = new Transaction();
+                    const secondCreateEventTx = new Transaction();
 
-        //             secondCreateEventTx.moveCall({
-        //                 target: `${VAULT_PACKAGE_ID}::vault::create_event`,
-        //                 arguments: [
-        //                     secondCreateEventTx.sharedObjectRef({
-        //                       objectId: vaultObject.objectId,
-        //                       initialSharedVersion: vaultObject.version,
-        //                       mutable: true,
-        //                     }),
-        //                     secondCreateEventTx.pure.u64(eventId),
-        //                     secondCreateEventTx.pure.u16(userCount),
-        //                     secondCreateEventTx.pure.vector("u8", merkleRoot),
-        //                     secondCreateEventTx.object(receivingCoin.objectId),
-        //                     secondCreateEventTx.object(sendingCoin.objectId),
-        //                 ],
-        //                 typeArguments: [
-        //                     TOKEN_A,
-        //                     TOKEN_B,
-        //                 ],
-        //             });
+                    secondCreateEventTx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::create_event`,
+                        arguments: [
+                            secondCreateEventTx.sharedObjectRef({
+                              objectId: vaultObject.objectId,
+                              initialSharedVersion: vaultObject.version,
+                              mutable: true,
+                            }),
+                            secondCreateEventTx.pure.u64(eventId),
+                            secondCreateEventTx.pure.u16(userCount),
+                            secondCreateEventTx.pure.vector("u8", merkleRoot),
+                            secondCreateEventTx.object(receivingCoin.objectId),
+                            secondCreateEventTx.object(sendingCoin.objectId),
+                        ],
+                        typeArguments: [
+                            TOKEN_A,
+                            TOKEN_B,
+                        ],
+                    });
     
-        //             const result = await sendTransaction(client, keypair, secondCreateEventTx);
+                    const result = await sendTransaction(client, keypair, secondCreateEventTx);
 
-        //             expect(result.effects?.status.status).toBe('failure');
-        //             expect(result.effects?.abortError?.error_code).toBe(0);
-        //         }, 30_000);
-        //     })
-        // })
+                    expect(result.effects?.status.status).toBe('failure');
+                    expect(result.effects?.abortError?.error_code).toBe(0);
+                }, 30_000);
+            })
+        })
 
         describe('redeem', () => {
             let receivingCoin: any;
@@ -1531,806 +1531,806 @@ describe('Main Flow', () => {
                 });
             })
     
-            // describe('fail', () => {
-            //     it('invalid proof', async () => {
-            //         let isRedeemed = await getIsRedeemed(client, vaultObject, eventId, redeemData1.index);
+            describe('fail', () => {
+                it('invalid proof', async () => {
+                    let isRedeemed = await getIsRedeemed(client, vaultObject, eventId, redeemData1.index);
 
-            //         expect(isRedeemed).toBe(false);
+                    expect(isRedeemed).toBe(false);
 
-            //         const tx = new Transaction();
-            //         const feeCoin = tx.splitCoins(tx.gas, [tx.pure.u64(10_000_000)]);
+                    const tx = new Transaction();
+                    const feeCoin = tx.splitCoins(tx.gas, [tx.pure.u64(10_000_000)]);
 
-            //         tx.moveCall({
-            //             target: `${VAULT_PACKAGE_ID}::vault::redeem`,
-            //             arguments: [
-            //                 tx.sharedObjectRef({
-            //                   objectId: vaultObject.objectId,
-            //                   initialSharedVersion: vaultObject.version,
-            //                   mutable: true,
-            //                 }),
-            //                 tx.sharedObjectRef({
-            //                     objectId: feesObject.objectId,
-            //                     initialSharedVersion: feesObject.version,
-            //                     mutable: true,
-            //                 }),
-            //                 // clock
-            //                 tx.object('0x6'),
-            //                 tx.pure.u64(eventId),
-            //                 tx.pure.u16(redeemData1.index),
-            //                 tx.pure.u64(Number(redeemData1.timestamp)),
-            //                 tx.pure.address(redeemData1.receipient),
-            //                 tx.pure.u64(Number(redeemData1.receiving_amount)),
-            //                 tx.pure.u64(Number(redeemData1.sending_amount)),
-            //                 // Mismatch proof (use user2 proof)
-            //                 tx.pure.vector('vector<u8>', redeemData2.proof),
-            //                 tx.object(userSendingCoin1.objectId),
-            //                 feeCoin,
-            //             ],
-            //             typeArguments: [
-            //                 TOKEN_A,
-            //                 TOKEN_B,
-            //             ],
-            //         });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::redeem`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: vaultObject.objectId,
+                              initialSharedVersion: vaultObject.version,
+                              mutable: true,
+                            }),
+                            tx.sharedObjectRef({
+                                objectId: feesObject.objectId,
+                                initialSharedVersion: feesObject.version,
+                                mutable: true,
+                            }),
+                            // clock
+                            tx.object('0x6'),
+                            tx.pure.u64(eventId),
+                            tx.pure.u16(redeemData1.index),
+                            tx.pure.u64(Number(redeemData1.timestamp)),
+                            tx.pure.address(redeemData1.receipient),
+                            tx.pure.u64(Number(redeemData1.receiving_amount)),
+                            tx.pure.u64(Number(redeemData1.sending_amount)),
+                            // Mismatch proof (use user2 proof)
+                            tx.pure.vector('vector<u8>', redeemData2.proof),
+                            tx.object(userSendingCoin1.objectId),
+                            feeCoin,
+                        ],
+                        typeArguments: [
+                            TOKEN_A,
+                            TOKEN_B,
+                        ],
+                    });
 
-            //         const result = await sendTransaction(client, mock_user_1_keypair, tx);
+                    const result = await sendTransaction(client, mock_user_1_keypair, tx);
 
-            //         expect(result.effects?.status.status).toBe('failure')
-            //         expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_EVENT_INVALID_PROOF);
-            //     }, 30_000);
+                    expect(result.effects?.status.status).toBe('failure')
+                    expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_EVENT_INVALID_PROOF);
+                }, 30_000);
 
-            //     it('future timestamp (locked by schedule)', async () => {
-            //         let isRedeemed = await getIsRedeemed(client, vaultObject, eventId, redeemData1.index);
-            //         expect(isRedeemed).toBe(false);
+                it('future timestamp (locked by schedule)', async () => {
+                    let isRedeemed = await getIsRedeemed(client, vaultObject, eventId, redeemData1.index);
+                    expect(isRedeemed).toBe(false);
 
-            //         const futureTs = Number(redeemData1.timestamp) + 3_600_000; // +1h
+                    const futureTs = Number(redeemData1.timestamp) + 3_600_000; // +1h
 
-            //         const tx = new Transaction();
-            //         const feeCoin = tx.splitCoins(tx.gas, [tx.pure.u64(10_000_000)]);
+                    const tx = new Transaction();
+                    const feeCoin = tx.splitCoins(tx.gas, [tx.pure.u64(10_000_000)]);
 
-            //         tx.moveCall({
-            //             target: `${VAULT_PACKAGE_ID}::vault::redeem`,
-            //             arguments: [
-            //                 tx.sharedObjectRef({
-            //                   objectId: vaultObject.objectId,
-            //                   initialSharedVersion: vaultObject.version,
-            //                   mutable: true,
-            //                 }),
-            //                 tx.sharedObjectRef({
-            //                     objectId: feesObject.objectId,
-            //                     initialSharedVersion: feesObject.version,
-            //                     mutable: true,
-            //                 }),
-            //                 tx.object('0x6'),
-            //                 tx.pure.u64(eventId),
-            //                 tx.pure.u16(redeemData1.index),
-            //                 tx.pure.u64(futureTs),
-            //                 tx.pure.address(redeemData1.receipient),
-            //                 tx.pure.u64(Number(redeemData1.receiving_amount)),
-            //                 tx.pure.u64(Number(redeemData1.sending_amount)),
-            //                 tx.pure.vector('vector<u8>', redeemData1.proof),
-            //                 tx.object(userSendingCoin1.objectId),
-            //                 feeCoin,
-            //             ],
-            //             typeArguments: [
-            //                 TOKEN_A,
-            //                 TOKEN_B,
-            //             ],
-            //         });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::redeem`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: vaultObject.objectId,
+                              initialSharedVersion: vaultObject.version,
+                              mutable: true,
+                            }),
+                            tx.sharedObjectRef({
+                                objectId: feesObject.objectId,
+                                initialSharedVersion: feesObject.version,
+                                mutable: true,
+                            }),
+                            tx.object('0x6'),
+                            tx.pure.u64(eventId),
+                            tx.pure.u16(redeemData1.index),
+                            tx.pure.u64(futureTs),
+                            tx.pure.address(redeemData1.receipient),
+                            tx.pure.u64(Number(redeemData1.receiving_amount)),
+                            tx.pure.u64(Number(redeemData1.sending_amount)),
+                            tx.pure.vector('vector<u8>', redeemData1.proof),
+                            tx.object(userSendingCoin1.objectId),
+                            feeCoin,
+                        ],
+                        typeArguments: [
+                            TOKEN_A,
+                            TOKEN_B,
+                        ],
+                    });
 
-            //         const result = await sendTransaction(client, mock_user_1_keypair, tx);
-            //         expect(result.effects?.status.status).toBe('failure');
-            //         expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_SCHEDULE_LOCKED);
-            //     }, 30_000);
+                    const result = await sendTransaction(client, mock_user_1_keypair, tx);
+                    expect(result.effects?.status.status).toBe('failure');
+                    expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_SCHEDULE_LOCKED);
+                }, 30_000);
 
-            //     it('schedule locked (status = false)', async () => {
-            //         // lock event first
-            //         const lockTx = new Transaction();
-            //         lockTx.moveCall({
-            //             target: `${VAULT_PACKAGE_ID}::vault::set_event_status`,
-            //             arguments: [
-            //                 lockTx.sharedObjectRef({
-            //                   objectId: vaultObject.objectId,
-            //                   initialSharedVersion: vaultObject.version,
-            //                   mutable: true,
-            //                 }),
-            //                 lockTx.pure.u64(eventId),
-            //                 lockTx.pure.bool(false),
-            //             ],
-            //         });
-            //         await sendTransaction(client, keypair, lockTx);
+                it('schedule locked (status = false)', async () => {
+                    // lock event first
+                    const lockTx = new Transaction();
+                    lockTx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::set_event_status`,
+                        arguments: [
+                            lockTx.sharedObjectRef({
+                              objectId: vaultObject.objectId,
+                              initialSharedVersion: vaultObject.version,
+                              mutable: true,
+                            }),
+                            lockTx.pure.u64(eventId),
+                            lockTx.pure.bool(false),
+                        ],
+                    });
+                    await sendTransaction(client, keypair, lockTx);
 
-            //         const tx = new Transaction();
-            //         const feeCoin = tx.splitCoins(tx.gas, [tx.pure.u64(10_000_000)]);
+                    const tx = new Transaction();
+                    const feeCoin = tx.splitCoins(tx.gas, [tx.pure.u64(10_000_000)]);
 
-            //         tx.moveCall({
-            //             target: `${VAULT_PACKAGE_ID}::vault::redeem`,
-            //             arguments: [
-            //                 tx.sharedObjectRef({
-            //                   objectId: vaultObject.objectId,
-            //                   initialSharedVersion: vaultObject.version,
-            //                   mutable: true,
-            //                 }),
-            //                 tx.sharedObjectRef({
-            //                     objectId: feesObject.objectId,
-            //                     initialSharedVersion: feesObject.version,
-            //                     mutable: true,
-            //                 }),
-            //                 tx.object('0x6'),
-            //                 tx.pure.u64(eventId),
-            //                 tx.pure.u16(redeemData1.index),
-            //                 tx.pure.u64(Number(redeemData1.timestamp)),
-            //                 tx.pure.address(redeemData1.receipient),
-            //                 tx.pure.u64(Number(redeemData1.receiving_amount)),
-            //                 tx.pure.u64(Number(redeemData1.sending_amount)),
-            //                 tx.pure.vector('vector<u8>', redeemData1.proof),
-            //                 tx.object(userSendingCoin1.objectId),
-            //                 feeCoin,
-            //             ],
-            //             typeArguments: [
-            //                 TOKEN_A,
-            //                 TOKEN_B,
-            //             ],
-            //         });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::redeem`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: vaultObject.objectId,
+                              initialSharedVersion: vaultObject.version,
+                              mutable: true,
+                            }),
+                            tx.sharedObjectRef({
+                                objectId: feesObject.objectId,
+                                initialSharedVersion: feesObject.version,
+                                mutable: true,
+                            }),
+                            tx.object('0x6'),
+                            tx.pure.u64(eventId),
+                            tx.pure.u16(redeemData1.index),
+                            tx.pure.u64(Number(redeemData1.timestamp)),
+                            tx.pure.address(redeemData1.receipient),
+                            tx.pure.u64(Number(redeemData1.receiving_amount)),
+                            tx.pure.u64(Number(redeemData1.sending_amount)),
+                            tx.pure.vector('vector<u8>', redeemData1.proof),
+                            tx.object(userSendingCoin1.objectId),
+                            feeCoin,
+                        ],
+                        typeArguments: [
+                            TOKEN_A,
+                            TOKEN_B,
+                        ],
+                    });
 
-            //         const result = await sendTransaction(client, mock_user_1_keypair, tx);
-            //         expect(result.effects?.status.status).toBe('failure');
-            //         expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_SCHEDULE_LOCKED);
-            //     }, 30_000);
+                    const result = await sendTransaction(client, mock_user_1_keypair, tx);
+                    expect(result.effects?.status.status).toBe('failure');
+                    expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_SCHEDULE_LOCKED);
+                }, 30_000);
 
-            //     it('zero recipient address', async () => {
-            //         let isRedeemed = await getIsRedeemed(client, vaultObject, eventId, redeemData1.index);
-            //         expect(isRedeemed).toBe(false);
+                it('zero recipient address', async () => {
+                    let isRedeemed = await getIsRedeemed(client, vaultObject, eventId, redeemData1.index);
+                    expect(isRedeemed).toBe(false);
 
-            //         const tx = new Transaction();
-            //         const feeCoin = tx.splitCoins(tx.gas, [tx.pure.u64(10_000_000)]);
+                    const tx = new Transaction();
+                    const feeCoin = tx.splitCoins(tx.gas, [tx.pure.u64(10_000_000)]);
 
-            //         tx.moveCall({
-            //             target: `${VAULT_PACKAGE_ID}::vault::redeem`,
-            //             arguments: [
-            //                 tx.sharedObjectRef({
-            //                   objectId: vaultObject.objectId,
-            //                   initialSharedVersion: vaultObject.version,
-            //                   mutable: true,
-            //                 }),
-            //                 tx.sharedObjectRef({
-            //                     objectId: feesObject.objectId,
-            //                     initialSharedVersion: feesObject.version,
-            //                     mutable: true,
-            //                 }),
-            //                 tx.object('0x6'),
-            //                 tx.pure.u64(eventId),
-            //                 tx.pure.u16(redeemData1.index),
-            //                 tx.pure.u64(Number(redeemData1.timestamp)),
-            //                 tx.pure.address(ZERO_ADDRESS),
-            //                 tx.pure.u64(Number(redeemData1.receiving_amount)),
-            //                 tx.pure.u64(Number(redeemData1.sending_amount)),
-            //                 tx.pure.vector('vector<u8>', redeemData1.proof),
-            //                 tx.object(userSendingCoin1.objectId),
-            //                 feeCoin,
-            //             ],
-            //             typeArguments: [
-            //                 TOKEN_A,
-            //                 TOKEN_B,
-            //             ],
-            //         });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::redeem`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: vaultObject.objectId,
+                              initialSharedVersion: vaultObject.version,
+                              mutable: true,
+                            }),
+                            tx.sharedObjectRef({
+                                objectId: feesObject.objectId,
+                                initialSharedVersion: feesObject.version,
+                                mutable: true,
+                            }),
+                            tx.object('0x6'),
+                            tx.pure.u64(eventId),
+                            tx.pure.u16(redeemData1.index),
+                            tx.pure.u64(Number(redeemData1.timestamp)),
+                            tx.pure.address(ZERO_ADDRESS),
+                            tx.pure.u64(Number(redeemData1.receiving_amount)),
+                            tx.pure.u64(Number(redeemData1.sending_amount)),
+                            tx.pure.vector('vector<u8>', redeemData1.proof),
+                            tx.object(userSendingCoin1.objectId),
+                            feeCoin,
+                        ],
+                        typeArguments: [
+                            TOKEN_A,
+                            TOKEN_B,
+                        ],
+                    });
 
-            //         const result = await sendTransaction(client, mock_user_1_keypair, tx);
-            //         expect(result.effects?.status.status).toBe('failure');
-            //         expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_INVALID_SCHEDULE);
-            //     }, 30_000);
+                    const result = await sendTransaction(client, mock_user_1_keypair, tx);
+                    expect(result.effects?.status.status).toBe('failure');
+                    expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_INVALID_SCHEDULE);
+                }, 30_000);
 
-            //     it('invalid caller', async () => {
-            //         let isRedeemed = await getIsRedeemed(client, vaultObject, eventId, redeemData1.index);
+                it('invalid caller', async () => {
+                    let isRedeemed = await getIsRedeemed(client, vaultObject, eventId, redeemData1.index);
 
-            //         expect(isRedeemed).toBe(false);
+                    expect(isRedeemed).toBe(false);
 
-            //         const { receivingCoin: userReceivingCoin, sendingCoin: userSendingCoin } = await createMockAccount(client, keypair, admin);
+                    const { receivingCoin: userReceivingCoin, sendingCoin: userSendingCoin } = await createMockAccount(client, keypair, admin);
 
-            //         const tx = new Transaction();
-            //         const feeCoin = tx.splitCoins(tx.gas, [tx.pure.u64(10_000_000)]);
+                    const tx = new Transaction();
+                    const feeCoin = tx.splitCoins(tx.gas, [tx.pure.u64(10_000_000)]);
 
-            //         tx.moveCall({
-            //             target: `${VAULT_PACKAGE_ID}::vault::redeem`,
-            //             arguments: [
-            //                 tx.sharedObjectRef({
-            //                   objectId: vaultObject.objectId,
-            //                   initialSharedVersion: vaultObject.version,
-            //                   mutable: true,
-            //                 }),
-            //                 tx.sharedObjectRef({
-            //                     objectId: feesObject.objectId,
-            //                     initialSharedVersion: feesObject.version,
-            //                     mutable: true,
-            //                 }),
-            //                 // clock
-            //                 tx.object('0x6'),
-            //                 tx.pure.u64(eventId),
-            //                 tx.pure.u16(redeemData1.index),
-            //                 tx.pure.u64(Number(redeemData1.timestamp)),
-            //                 tx.pure.address(admin),
-            //                 tx.pure.u64(Number(redeemData1.receiving_amount)),
-            //                 tx.pure.u64(Number(redeemData1.sending_amount)),
-            //                 tx.pure.vector('vector<u8>', redeemData1.proof),
-            //                 tx.object(userSendingCoin.objectId),
-            //                 feeCoin,
-            //             ],
-            //             typeArguments: [
-            //                 TOKEN_A,
-            //                 TOKEN_B,
-            //             ],
-            //         });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::redeem`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: vaultObject.objectId,
+                              initialSharedVersion: vaultObject.version,
+                              mutable: true,
+                            }),
+                            tx.sharedObjectRef({
+                                objectId: feesObject.objectId,
+                                initialSharedVersion: feesObject.version,
+                                mutable: true,
+                            }),
+                            // clock
+                            tx.object('0x6'),
+                            tx.pure.u64(eventId),
+                            tx.pure.u16(redeemData1.index),
+                            tx.pure.u64(Number(redeemData1.timestamp)),
+                            tx.pure.address(admin),
+                            tx.pure.u64(Number(redeemData1.receiving_amount)),
+                            tx.pure.u64(Number(redeemData1.sending_amount)),
+                            tx.pure.vector('vector<u8>', redeemData1.proof),
+                            tx.object(userSendingCoin.objectId),
+                            feeCoin,
+                        ],
+                        typeArguments: [
+                            TOKEN_A,
+                            TOKEN_B,
+                        ],
+                    });
 
-            //         const result = await sendTransaction(client, admin_keypair, tx);
+                    const result = await sendTransaction(client, admin_keypair, tx);
 
-            //         expect(result.effects?.status.status).toBe('failure')
-            //         expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_EVENT_INVALID_PROOF);
-            //     }, 30_000);
+                    expect(result.effects?.status.status).toBe('failure')
+                    expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_EVENT_INVALID_PROOF);
+                }, 30_000);
 
-            //     it('redeem twice', async () => {
-            //         let isRedeemed = await getIsRedeemed(client, vaultObject, eventId, redeemData1.index);
+                it('redeem twice', async () => {
+                    let isRedeemed = await getIsRedeemed(client, vaultObject, eventId, redeemData1.index);
 
-            //         expect(isRedeemed).toBe(false);
+                    expect(isRedeemed).toBe(false);
 
-            //         const firstRedeemTx = new Transaction();
-            //         const feeCoin1 = firstRedeemTx.splitCoins(firstRedeemTx.gas, [firstRedeemTx.pure.u64(10_000_000)]);
+                    const firstRedeemTx = new Transaction();
+                    const feeCoin1 = firstRedeemTx.splitCoins(firstRedeemTx.gas, [firstRedeemTx.pure.u64(10_000_000)]);
 
-            //         firstRedeemTx.moveCall({
-            //             target: `${VAULT_PACKAGE_ID}::vault::redeem`,
-            //             arguments: [
-            //                 firstRedeemTx.sharedObjectRef({
-            //                   objectId: vaultObject.objectId,
-            //                   initialSharedVersion: vaultObject.version,
-            //                   mutable: true,
-            //                 }),
-            //                 firstRedeemTx.sharedObjectRef({
-            //                     objectId: feesObject.objectId,
-            //                     initialSharedVersion: feesObject.version,
-            //                     mutable: true,
-            //                 }),
-            //                 // clock
-            //                 firstRedeemTx.object('0x6'),
-            //                 firstRedeemTx.pure.u64(eventId),
-            //                 firstRedeemTx.pure.u16(redeemData1.index),
-            //                 firstRedeemTx.pure.u64(Number(redeemData1.timestamp)),
-            //                 firstRedeemTx.pure.address(redeemData1.receipient),
-            //                 firstRedeemTx.pure.u64(Number(redeemData1.receiving_amount)),
-            //                 firstRedeemTx.pure.u64(Number(redeemData1.sending_amount)),
-            //                 firstRedeemTx.pure.vector('vector<u8>', redeemData1.proof),
-            //                 firstRedeemTx.object(userSendingCoin1.objectId),
-            //                 feeCoin1,
-            //             ],
-            //             typeArguments: [
-            //                 TOKEN_A,
-            //                 TOKEN_B,
-            //             ],
-            //         });
+                    firstRedeemTx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::redeem`,
+                        arguments: [
+                            firstRedeemTx.sharedObjectRef({
+                              objectId: vaultObject.objectId,
+                              initialSharedVersion: vaultObject.version,
+                              mutable: true,
+                            }),
+                            firstRedeemTx.sharedObjectRef({
+                                objectId: feesObject.objectId,
+                                initialSharedVersion: feesObject.version,
+                                mutable: true,
+                            }),
+                            // clock
+                            firstRedeemTx.object('0x6'),
+                            firstRedeemTx.pure.u64(eventId),
+                            firstRedeemTx.pure.u16(redeemData1.index),
+                            firstRedeemTx.pure.u64(Number(redeemData1.timestamp)),
+                            firstRedeemTx.pure.address(redeemData1.receipient),
+                            firstRedeemTx.pure.u64(Number(redeemData1.receiving_amount)),
+                            firstRedeemTx.pure.u64(Number(redeemData1.sending_amount)),
+                            firstRedeemTx.pure.vector('vector<u8>', redeemData1.proof),
+                            firstRedeemTx.object(userSendingCoin1.objectId),
+                            feeCoin1,
+                        ],
+                        typeArguments: [
+                            TOKEN_A,
+                            TOKEN_B,
+                        ],
+                    });
 
-            //         await sendTransaction(client, mock_user_1_keypair, firstRedeemTx);
+                    await sendTransaction(client, mock_user_1_keypair, firstRedeemTx);
 
-            //         isRedeemed = await getIsRedeemed(client, vaultObject, eventId, redeemData1.index);
-            //         expect(isRedeemed).toBe(true);
+                    isRedeemed = await getIsRedeemed(client, vaultObject, eventId, redeemData1.index);
+                    expect(isRedeemed).toBe(true);
 
-            //         const secondRedeemTx = new Transaction();
-            //         const feeCoin2 = secondRedeemTx.splitCoins(secondRedeemTx.gas, [secondRedeemTx.pure.u64(10_000_000)]);
+                    const secondRedeemTx = new Transaction();
+                    const feeCoin2 = secondRedeemTx.splitCoins(secondRedeemTx.gas, [secondRedeemTx.pure.u64(10_000_000)]);
 
-            //         secondRedeemTx.moveCall({
-            //             target: `${VAULT_PACKAGE_ID}::vault::redeem`,
-            //             arguments: [
-            //                 secondRedeemTx.sharedObjectRef({
-            //                   objectId: vaultObject.objectId,
-            //                   initialSharedVersion: vaultObject.version,
-            //                   mutable: true,
-            //                 }),
-            //                 secondRedeemTx.sharedObjectRef({
-            //                     objectId: feesObject.objectId,
-            //                     initialSharedVersion: feesObject.version,
-            //                     mutable: true,
-            //                 }),
-            //                 // clock
-            //                 secondRedeemTx.object('0x6'),
-            //                 secondRedeemTx.pure.u64(eventId),
-            //                 secondRedeemTx.pure.u16(redeemData1.index),
-            //                 secondRedeemTx.pure.u64(Number(redeemData1.timestamp)),
-            //                 secondRedeemTx.pure.address(redeemData1.receipient),
-            //                 secondRedeemTx.pure.u64(Number(redeemData1.receiving_amount)),
-            //                 secondRedeemTx.pure.u64(Number(redeemData1.sending_amount)),
-            //                 secondRedeemTx.pure.vector('vector<u8>', redeemData1.proof),
-            //                 secondRedeemTx.object(userSendingCoin1.objectId),
-            //                 feeCoin2,
-            //             ],
-            //             typeArguments: [
-            //                 TOKEN_A,
-            //                 TOKEN_B,
-            //             ],
-            //         });
+                    secondRedeemTx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::redeem`,
+                        arguments: [
+                            secondRedeemTx.sharedObjectRef({
+                              objectId: vaultObject.objectId,
+                              initialSharedVersion: vaultObject.version,
+                              mutable: true,
+                            }),
+                            secondRedeemTx.sharedObjectRef({
+                                objectId: feesObject.objectId,
+                                initialSharedVersion: feesObject.version,
+                                mutable: true,
+                            }),
+                            // clock
+                            secondRedeemTx.object('0x6'),
+                            secondRedeemTx.pure.u64(eventId),
+                            secondRedeemTx.pure.u16(redeemData1.index),
+                            secondRedeemTx.pure.u64(Number(redeemData1.timestamp)),
+                            secondRedeemTx.pure.address(redeemData1.receipient),
+                            secondRedeemTx.pure.u64(Number(redeemData1.receiving_amount)),
+                            secondRedeemTx.pure.u64(Number(redeemData1.sending_amount)),
+                            secondRedeemTx.pure.vector('vector<u8>', redeemData1.proof),
+                            secondRedeemTx.object(userSendingCoin1.objectId),
+                            feeCoin2,
+                        ],
+                        typeArguments: [
+                            TOKEN_A,
+                            TOKEN_B,
+                        ],
+                    });
 
-            //         let result = await sendTransaction(client, mock_user_1_keypair, secondRedeemTx);
+                    let result = await sendTransaction(client, mock_user_1_keypair, secondRedeemTx);
 
-            //         expect(result.effects?.status.status).toBe('failure')
-            //         expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_EVENT_REDEEMED);
-            //     }, 30_000);
-            // })
+                    expect(result.effects?.status.status).toBe('failure')
+                    expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_EVENT_REDEEMED);
+                }, 30_000);
+            })
         })
 
-        // describe('withdraw_receiving_coin_from_event', () => {
-        //     let receivingCoin: any;
-        //     let sendingCoin: any;
+        describe('withdraw_receiving_coin_from_event', () => {
+            let receivingCoin: any;
+            let sendingCoin: any;
             
-        //     const eventId: number = 1;
-        //     const userCount: number = 3;
+            const eventId: number = 1;
+            const userCount: number = 3;
 
-        //     beforeEach(async () => {
-        //         receivingCoin = await mintToken(client, keypair, 100_000_000, sender, TREASURY_CAP_A_ID, `${VAULT_PACKAGE_ID}::token_a::mint`);
-        //         sendingCoin = await mintToken(client, keypair, 500_000_000, sender, TREASURY_CAP_B_ID, `${VAULT_PACKAGE_ID}::token_b::mint`);
+            beforeEach(async () => {
+                receivingCoin = await mintToken(client, keypair, 100_000_000, sender, TREASURY_CAP_A_ID, `${VAULT_PACKAGE_ID}::token_a::mint`);
+                sendingCoin = await mintToken(client, keypair, 500_000_000, sender, TREASURY_CAP_B_ID, `${VAULT_PACKAGE_ID}::token_b::mint`);
 
-        //         const now = BigInt(Date.now());
-        //         const entries: RedemptionParams[] = [
-        //             { index: 0, timestamp: now, receipient: mock_user_1, receiving_amount: 1000n, sending_amount: 500n },
-        //             { index: 1, timestamp: now, receipient: mock_user_2, receiving_amount: 2000n, sending_amount: 0n   },
-        //             { index: 2, timestamp: now, receipient: mock_user_3, receiving_amount: 0n,    sending_amount: 100n },
-        //         ];
+                const now = BigInt(Date.now());
+                const entries: RedemptionParams[] = [
+                    { index: 0, timestamp: now, receipient: mock_user_1, receiving_amount: 1000n, sending_amount: 500n },
+                    { index: 1, timestamp: now, receipient: mock_user_2, receiving_amount: 2000n, sending_amount: 0n   },
+                    { index: 2, timestamp: now, receipient: mock_user_3, receiving_amount: 0n,    sending_amount: 100n },
+                ];
 
-        //         const { root: merkleRoot } = computeMerkleRootAndProofs(entries);
+                const { root: merkleRoot } = computeMerkleRootAndProofs(entries);
 
-        //         const setAdminsTx = new Transaction();
+                const setAdminsTx = new Transaction();
     
-        //         setAdminsTx.moveCall({
-        //             target: `${VAULT_PACKAGE_ID}::vault::set_admins`,
-        //             arguments: [
-        //                 setAdminsTx.sharedObjectRef({
-        //                     objectId: vaultObject.objectId,
-        //                     initialSharedVersion: vaultObject.version,
-        //                     mutable: true,
-        //                 }),
-        //                 setAdminsTx.pure.vector("address", [admin]),
-        //             ],
-        //         });
+                setAdminsTx.moveCall({
+                    target: `${VAULT_PACKAGE_ID}::vault::set_admins`,
+                    arguments: [
+                        setAdminsTx.sharedObjectRef({
+                            objectId: vaultObject.objectId,
+                            initialSharedVersion: vaultObject.version,
+                            mutable: true,
+                        }),
+                        setAdminsTx.pure.vector("address", [admin]),
+                    ],
+                });
 
-        //         await sendTransaction(client, keypair, setAdminsTx);
+                await sendTransaction(client, keypair, setAdminsTx);
 
-        //         const createEventTx = new Transaction();
+                const createEventTx = new Transaction();
 
-        //         createEventTx.moveCall({
-        //             target: `${VAULT_PACKAGE_ID}::vault::create_event`,
-        //             arguments: [
-        //                 createEventTx.sharedObjectRef({
-        //                     objectId: vaultObject.objectId,
-        //                     initialSharedVersion: vaultObject.version,
-        //                     mutable: true,
-        //                 }),
-        //                 createEventTx.pure.u64(eventId),
-        //                 createEventTx.pure.u16(userCount),
-        //                 createEventTx.pure.vector("u8", merkleRoot),
-        //                 createEventTx.object(receivingCoin.objectId),
-        //                 createEventTx.object(sendingCoin.objectId),
-        //             ],
-        //             typeArguments: [
-        //                 TOKEN_A,
-        //                 TOKEN_B,
-        //             ],
-        //         });
+                createEventTx.moveCall({
+                    target: `${VAULT_PACKAGE_ID}::vault::create_event`,
+                    arguments: [
+                        createEventTx.sharedObjectRef({
+                            objectId: vaultObject.objectId,
+                            initialSharedVersion: vaultObject.version,
+                            mutable: true,
+                        }),
+                        createEventTx.pure.u64(eventId),
+                        createEventTx.pure.u16(userCount),
+                        createEventTx.pure.vector("u8", merkleRoot),
+                        createEventTx.object(receivingCoin.objectId),
+                        createEventTx.object(sendingCoin.objectId),
+                    ],
+                    typeArguments: [
+                        TOKEN_A,
+                        TOKEN_B,
+                    ],
+                });
 
-        //         await sendTransaction(client, keypair, createEventTx);
-        //     }, 30_000);
+                await sendTransaction(client, keypair, createEventTx);
+            }, 30_000);
             
-        //     describe('success', () => {
-        //         it('admin withdraw sending coin from event', async () => {
-        //             const tx = new Transaction();
+            describe('success', () => {
+                it('admin withdraw sending coin from event', async () => {
+                    const tx = new Transaction();
 
-        //             tx.moveCall({
-        //                 target: `${VAULT_PACKAGE_ID}::vault::withdraw_receiving_coin_from_event`,
-        //                 arguments: [
-        //                     tx.sharedObjectRef({
-        //                         objectId: vaultObject.objectId,
-        //                         initialSharedVersion: vaultObject.version,
-        //                         mutable: true,
-        //                     }),
-        //                     tx.pure.u64(eventId),
-        //                     tx.pure.address(admin),
-        //                     tx.pure.u64(100_000_000),
-        //                 ],
-        //                 typeArguments: [
-        //                     TOKEN_A,
-        //                 ],
-        //             });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::withdraw_receiving_coin_from_event`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                                objectId: vaultObject.objectId,
+                                initialSharedVersion: vaultObject.version,
+                                mutable: true,
+                            }),
+                            tx.pure.u64(eventId),
+                            tx.pure.address(admin),
+                            tx.pure.u64(100_000_000),
+                        ],
+                        typeArguments: [
+                            TOKEN_A,
+                        ],
+                    });
 
-        //             const adminBalanceBeforeA = await getBalance(client, admin, TOKEN_A);
+                    const adminBalanceBeforeA = await getBalance(client, admin, TOKEN_A);
 
-        //             const result = await sendTransaction(client, admin_keypair, tx);
+                    const result = await sendTransaction(client, admin_keypair, tx);
 
-        //             expect(result.effects?.status.status).toBe('success');
+                    expect(result.effects?.status.status).toBe('success');
 
-        //             const createdCoinA: any = result.objectChanges?.find(
-        //                 (c: any) => c.type === 'created' && 
-        //                 c.objectType === `0x2::coin::Coin<${TOKEN_A}>`
-        //             );
+                    const createdCoinA: any = result.objectChanges?.find(
+                        (c: any) => c.type === 'created' && 
+                        c.objectType === `0x2::coin::Coin<${TOKEN_A}>`
+                    );
 
-        //             expect(!!createdCoinA).toBe(true);
-        //             expect(createdCoinA.owner?.AddressOwner?.owner || createdCoinA.owner?.AddressOwner).toBe(admin);
+                    expect(!!createdCoinA).toBe(true);
+                    expect(createdCoinA.owner?.AddressOwner?.owner || createdCoinA.owner?.AddressOwner).toBe(admin);
 
-        //             const adminBalanceAfterA = await getBalance(client, admin, TOKEN_A);
-        //             expect(adminBalanceAfterA).toBe(adminBalanceBeforeA + 100_000_000);
-        //         });
-        //     })
+                    const adminBalanceAfterA = await getBalance(client, admin, TOKEN_A);
+                    expect(adminBalanceAfterA).toBe(adminBalanceBeforeA + 100_000_000);
+                });
+            })
     
-        //     describe('fail', () => {
-        //         it('invalid caller', async () => {
-        //             const tx = new Transaction();
+            describe('fail', () => {
+                it('invalid caller', async () => {
+                    const tx = new Transaction();
 
-        //             tx.moveCall({
-        //                 target: `${VAULT_PACKAGE_ID}::vault::withdraw_receiving_coin_from_event`,
-        //                 arguments: [
-        //                     tx.sharedObjectRef({
-        //                         objectId: vaultObject.objectId,
-        //                         initialSharedVersion: vaultObject.version,
-        //                         mutable: true,
-        //                     }),
-        //                     tx.pure.u64(eventId),
-        //                     tx.pure.address(mock_user_1),
-        //                     tx.pure.u64(100_000_000),
-        //                 ],
-        //                 typeArguments: [
-        //                     TOKEN_A,
-        //                 ],
-        //             });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::withdraw_receiving_coin_from_event`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                                objectId: vaultObject.objectId,
+                                initialSharedVersion: vaultObject.version,
+                                mutable: true,
+                            }),
+                            tx.pure.u64(eventId),
+                            tx.pure.address(mock_user_1),
+                            tx.pure.u64(100_000_000),
+                        ],
+                        typeArguments: [
+                            TOKEN_A,
+                        ],
+                    });
 
-        //             const result = await sendTransaction(client, mock_user_1_keypair, tx);
+                    const result = await sendTransaction(client, mock_user_1_keypair, tx);
 
-        //             expect(result.effects?.status.status).toBe('failure')
-        //             expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_MUST_BE_OWNER_OR_ADMIN);
-        //         }, 30_000);
+                    expect(result.effects?.status.status).toBe('failure')
+                    expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_MUST_BE_OWNER_OR_ADMIN);
+                }, 30_000);
 
-        //         it('invalid amount', async () => {
-        //             const tx = new Transaction();
+                it('invalid amount', async () => {
+                    const tx = new Transaction();
 
-        //             tx.moveCall({
-        //                 target: `${VAULT_PACKAGE_ID}::vault::withdraw_receiving_coin_from_event`,
-        //                 arguments: [
-        //                     tx.sharedObjectRef({
-        //                         objectId: vaultObject.objectId,
-        //                         initialSharedVersion: vaultObject.version,
-        //                         mutable: true,
-        //                     }),
-        //                     tx.pure.u64(eventId),
-        //                     tx.pure.address(admin),
-        //                     tx.pure.u64(200_000_000),
-        //                 ],
-        //                 typeArguments: [
-        //                     TOKEN_A,
-        //                 ],
-        //             });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::withdraw_receiving_coin_from_event`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                                objectId: vaultObject.objectId,
+                                initialSharedVersion: vaultObject.version,
+                                mutable: true,
+                            }),
+                            tx.pure.u64(eventId),
+                            tx.pure.address(admin),
+                            tx.pure.u64(200_000_000),
+                        ],
+                        typeArguments: [
+                            TOKEN_A,
+                        ],
+                    });
 
-        //             const result = await sendTransaction(client, admin_keypair, tx);
+                    const result = await sendTransaction(client, admin_keypair, tx);
 
-        //             expect(result.effects?.status.status).toBe('failure')
-        //             expect(result.effects?.abortError?.error_code).toBe(2);
-        //         }, 30_000);
-        //     })
-        // })
+                    expect(result.effects?.status.status).toBe('failure')
+                    expect(result.effects?.abortError?.error_code).toBe(2);
+                }, 30_000);
+            })
+        })
 
-        // describe('withdraw_sending_coin_from_event', () => {
-        //     let receivingCoin: any;
-        //     let sendingCoin: any;
+        describe('withdraw_sending_coin_from_event', () => {
+            let receivingCoin: any;
+            let sendingCoin: any;
             
-        //     const eventId: number = 1;
-        //     const userCount: number = 3;
+            const eventId: number = 1;
+            const userCount: number = 3;
 
-        //     beforeEach(async () => {
-        //         receivingCoin = await mintToken(client, keypair, 100_000_000, sender, TREASURY_CAP_A_ID, `${VAULT_PACKAGE_ID}::token_a::mint`);
-        //         sendingCoin = await mintToken(client, keypair, 500_000_000, sender, TREASURY_CAP_B_ID, `${VAULT_PACKAGE_ID}::token_b::mint`);
+            beforeEach(async () => {
+                receivingCoin = await mintToken(client, keypair, 100_000_000, sender, TREASURY_CAP_A_ID, `${VAULT_PACKAGE_ID}::token_a::mint`);
+                sendingCoin = await mintToken(client, keypair, 500_000_000, sender, TREASURY_CAP_B_ID, `${VAULT_PACKAGE_ID}::token_b::mint`);
 
-        //         const now = BigInt(Date.now());
-        //         const entries: RedemptionParams[] = [
-        //             { index: 0, timestamp: now, receipient: mock_user_1, receiving_amount: 1000n, sending_amount: 500n },
-        //             { index: 1, timestamp: now, receipient: mock_user_2, receiving_amount: 2000n, sending_amount: 0n   },
-        //             { index: 2, timestamp: now, receipient: mock_user_3, receiving_amount: 0n,    sending_amount: 100n },
-        //         ];
+                const now = BigInt(Date.now());
+                const entries: RedemptionParams[] = [
+                    { index: 0, timestamp: now, receipient: mock_user_1, receiving_amount: 1000n, sending_amount: 500n },
+                    { index: 1, timestamp: now, receipient: mock_user_2, receiving_amount: 2000n, sending_amount: 0n   },
+                    { index: 2, timestamp: now, receipient: mock_user_3, receiving_amount: 0n,    sending_amount: 100n },
+                ];
 
-        //         const { root: merkleRoot } = computeMerkleRootAndProofs(entries);
+                const { root: merkleRoot } = computeMerkleRootAndProofs(entries);
 
-        //         const setAdminsTx = new Transaction();
+                const setAdminsTx = new Transaction();
     
-        //         setAdminsTx.moveCall({
-        //             target: `${VAULT_PACKAGE_ID}::vault::set_admins`,
-        //             arguments: [
-        //                 setAdminsTx.sharedObjectRef({
-        //                     objectId: vaultObject.objectId,
-        //                     initialSharedVersion: vaultObject.version,
-        //                     mutable: true,
-        //                 }),
-        //                 setAdminsTx.pure.vector("address", [admin]),
-        //             ],
-        //         });
+                setAdminsTx.moveCall({
+                    target: `${VAULT_PACKAGE_ID}::vault::set_admins`,
+                    arguments: [
+                        setAdminsTx.sharedObjectRef({
+                            objectId: vaultObject.objectId,
+                            initialSharedVersion: vaultObject.version,
+                            mutable: true,
+                        }),
+                        setAdminsTx.pure.vector("address", [admin]),
+                    ],
+                });
 
-        //         await sendTransaction(client, keypair, setAdminsTx);
+                await sendTransaction(client, keypair, setAdminsTx);
 
-        //         const createEventTx = new Transaction();
+                const createEventTx = new Transaction();
 
-        //         createEventTx.moveCall({
-        //             target: `${VAULT_PACKAGE_ID}::vault::create_event`,
-        //             arguments: [
-        //                 createEventTx.sharedObjectRef({
-        //                     objectId: vaultObject.objectId,
-        //                     initialSharedVersion: vaultObject.version,
-        //                     mutable: true,
-        //                 }),
-        //                 createEventTx.pure.u64(eventId),
-        //                 createEventTx.pure.u16(userCount),
-        //                 createEventTx.pure.vector("u8", merkleRoot),
-        //                 createEventTx.object(receivingCoin.objectId),
-        //                 createEventTx.object(sendingCoin.objectId),
-        //             ],
-        //             typeArguments: [
-        //                 TOKEN_A,
-        //                 TOKEN_B,
-        //             ],
-        //         });
+                createEventTx.moveCall({
+                    target: `${VAULT_PACKAGE_ID}::vault::create_event`,
+                    arguments: [
+                        createEventTx.sharedObjectRef({
+                            objectId: vaultObject.objectId,
+                            initialSharedVersion: vaultObject.version,
+                            mutable: true,
+                        }),
+                        createEventTx.pure.u64(eventId),
+                        createEventTx.pure.u16(userCount),
+                        createEventTx.pure.vector("u8", merkleRoot),
+                        createEventTx.object(receivingCoin.objectId),
+                        createEventTx.object(sendingCoin.objectId),
+                    ],
+                    typeArguments: [
+                        TOKEN_A,
+                        TOKEN_B,
+                    ],
+                });
 
-        //         await sendTransaction(client, keypair, createEventTx);
-        //     }, 30_000);
+                await sendTransaction(client, keypair, createEventTx);
+            }, 30_000);
             
-        //     describe('success', () => {
-        //         it('admin withdraw sending coin from event', async () => {
-        //             const tx = new Transaction();
+            describe('success', () => {
+                it('admin withdraw sending coin from event', async () => {
+                    const tx = new Transaction();
 
-        //             tx.moveCall({
-        //                 target: `${VAULT_PACKAGE_ID}::vault::withdraw_sending_coin_from_event`,
-        //                 arguments: [
-        //                     tx.sharedObjectRef({
-        //                         objectId: vaultObject.objectId,
-        //                         initialSharedVersion: vaultObject.version,
-        //                         mutable: true,
-        //                     }),
-        //                     tx.pure.u64(eventId),
-        //                     tx.pure.address(admin),
-        //                     tx.pure.u64(400_000_000),
-        //                 ],
-        //                 typeArguments: [
-        //                     TOKEN_B,    
-        //                 ],
-        //             });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::withdraw_sending_coin_from_event`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                                objectId: vaultObject.objectId,
+                                initialSharedVersion: vaultObject.version,
+                                mutable: true,
+                            }),
+                            tx.pure.u64(eventId),
+                            tx.pure.address(admin),
+                            tx.pure.u64(400_000_000),
+                        ],
+                        typeArguments: [
+                            TOKEN_B,    
+                        ],
+                    });
 
-        //             const adminBalanceBeforeB = await getBalance(client, admin, TOKEN_B);
+                    const adminBalanceBeforeB = await getBalance(client, admin, TOKEN_B);
 
-        //             const result = await sendTransaction(client, admin_keypair, tx);
+                    const result = await sendTransaction(client, admin_keypair, tx);
 
-        //             expect(result.effects?.status.status).toBe('success');
+                    expect(result.effects?.status.status).toBe('success');
 
-        //             const createdCoinB: any = result.objectChanges?.find(
-        //                 (c: any) => c.type === 'created' && 
-        //                 c.objectType === `0x2::coin::Coin<${TOKEN_B}>`
-        //             );
+                    const createdCoinB: any = result.objectChanges?.find(
+                        (c: any) => c.type === 'created' && 
+                        c.objectType === `0x2::coin::Coin<${TOKEN_B}>`
+                    );
 
-        //             expect(!!createdCoinB).toBe(true);
-        //             expect(createdCoinB.owner?.AddressOwner?.owner || createdCoinB.owner?.AddressOwner).toBe(admin);
+                    expect(!!createdCoinB).toBe(true);
+                    expect(createdCoinB.owner?.AddressOwner?.owner || createdCoinB.owner?.AddressOwner).toBe(admin);
 
-        //             const adminBalanceAfterB = await getBalance(client, admin, TOKEN_B);
-        //             expect(adminBalanceAfterB).toBe(adminBalanceBeforeB + 400_000_000);
-        //         });
-        //     })
+                    const adminBalanceAfterB = await getBalance(client, admin, TOKEN_B);
+                    expect(adminBalanceAfterB).toBe(adminBalanceBeforeB + 400_000_000);
+                });
+            })
     
-        //     describe('fail', () => {
-        //         it('invalid caller', async () => {
-        //             const tx = new Transaction();
+            describe('fail', () => {
+                it('invalid caller', async () => {
+                    const tx = new Transaction();
 
-        //             tx.moveCall({
-        //                 target: `${VAULT_PACKAGE_ID}::vault::withdraw_sending_coin_from_event`,
-        //                 arguments: [
-        //                     tx.sharedObjectRef({
-        //                         objectId: vaultObject.objectId,
-        //                         initialSharedVersion: vaultObject.version,
-        //                         mutable: true,
-        //                     }),
-        //                     tx.pure.u64(eventId),
-        //                     tx.pure.address(mock_user_1),
-        //                     tx.pure.u64(400_000_000),
-        //                 ],
-        //                 typeArguments: [
-        //                     TOKEN_B,
-        //                 ],
-        //             });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::withdraw_sending_coin_from_event`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                                objectId: vaultObject.objectId,
+                                initialSharedVersion: vaultObject.version,
+                                mutable: true,
+                            }),
+                            tx.pure.u64(eventId),
+                            tx.pure.address(mock_user_1),
+                            tx.pure.u64(400_000_000),
+                        ],
+                        typeArguments: [
+                            TOKEN_B,
+                        ],
+                    });
 
-        //             const result = await sendTransaction(client, mock_user_1_keypair, tx);
+                    const result = await sendTransaction(client, mock_user_1_keypair, tx);
 
-        //             expect(result.effects?.status.status).toBe('failure')
-        //             expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_MUST_BE_OWNER_OR_ADMIN);
-        //         }, 30_000);
+                    expect(result.effects?.status.status).toBe('failure')
+                    expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_MUST_BE_OWNER_OR_ADMIN);
+                }, 30_000);
 
-        //         it('invalid amount', async () => {
-        //             const tx = new Transaction();
+                it('invalid amount', async () => {
+                    const tx = new Transaction();
 
-        //             tx.moveCall({
-        //                 target: `${VAULT_PACKAGE_ID}::vault::withdraw_sending_coin_from_event`,
-        //                 arguments: [
-        //                     tx.sharedObjectRef({
-        //                         objectId: vaultObject.objectId,
-        //                         initialSharedVersion: vaultObject.version,
-        //                         mutable: true,
-        //                     }),
-        //                     tx.pure.u64(eventId),
-        //                     tx.pure.address(admin),
-        //                     tx.pure.u64(600_000_000),
-        //                 ],
-        //                 typeArguments: [
-        //                     TOKEN_B,
-        //                 ],
-        //             });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::withdraw_sending_coin_from_event`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                                objectId: vaultObject.objectId,
+                                initialSharedVersion: vaultObject.version,
+                                mutable: true,
+                            }),
+                            tx.pure.u64(eventId),
+                            tx.pure.address(admin),
+                            tx.pure.u64(600_000_000),
+                        ],
+                        typeArguments: [
+                            TOKEN_B,
+                        ],
+                    });
 
-        //             const result = await sendTransaction(client, admin_keypair, tx);
+                    const result = await sendTransaction(client, admin_keypair, tx);
 
-        //             expect(result.effects?.status.status).toBe('failure')
-        //             expect(result.effects?.abortError?.error_code).toBe(2);
-        //         }, 30_000);
-        //     })
-        // })
+                    expect(result.effects?.status.status).toBe('failure')
+                    expect(result.effects?.abortError?.error_code).toBe(2);
+                }, 30_000);
+            })
+        })
 
-        // describe('withdraw_reward', () => {
-        //     let receivingCoin: any;
-        //     let sendingCoin: any;
+        describe('withdraw_reward', () => {
+            let receivingCoin: any;
+            let sendingCoin: any;
             
-        //     const eventId: number = 1;
-        //     const userCount: number = 3;
+            const eventId: number = 1;
+            const userCount: number = 3;
 
-        //     let redeemData1: any;
+            let redeemData1: any;
 
-        //     beforeEach(async () => {
-        //         receivingCoin = await mintToken(client, keypair, 100_000_000, sender, TREASURY_CAP_A_ID, `${VAULT_PACKAGE_ID}::token_a::mint`);
-        //         sendingCoin = await mintToken(client, keypair, 500_000_000, sender, TREASURY_CAP_B_ID, `${VAULT_PACKAGE_ID}::token_b::mint`);
+            beforeEach(async () => {
+                receivingCoin = await mintToken(client, keypair, 100_000_000, sender, TREASURY_CAP_A_ID, `${VAULT_PACKAGE_ID}::token_a::mint`);
+                sendingCoin = await mintToken(client, keypair, 500_000_000, sender, TREASURY_CAP_B_ID, `${VAULT_PACKAGE_ID}::token_b::mint`);
 
-        //         const { receivingCoin: userReceivingCoin1, sendingCoin: userSendingCoin1 } = await createMockAccount(client, keypair, mock_user_1);
+                const { receivingCoin: userReceivingCoin1, sendingCoin: userSendingCoin1 } = await createMockAccount(client, keypair, mock_user_1);
 
-        //         const now = BigInt(Date.now());
-        //         const entries: RedemptionParams[] = [
-        //             { index: 0, timestamp: now, receipient: mock_user_1, receiving_amount: 1000n, sending_amount: 500n },
-        //             { index: 1, timestamp: now, receipient: mock_user_2, receiving_amount: 2000n, sending_amount: 0n   },
-        //             { index: 2, timestamp: now, receipient: mock_user_3, receiving_amount: 0n,    sending_amount: 100n },
-        //         ];
+                const now = BigInt(Date.now());
+                const entries: RedemptionParams[] = [
+                    { index: 0, timestamp: now, receipient: mock_user_1, receiving_amount: 1000n, sending_amount: 500n },
+                    { index: 1, timestamp: now, receipient: mock_user_2, receiving_amount: 2000n, sending_amount: 0n   },
+                    { index: 2, timestamp: now, receipient: mock_user_3, receiving_amount: 0n,    sending_amount: 100n },
+                ];
 
-        //         const { root: merkleRoot, proofsByIndex } = computeMerkleRootAndProofs(entries);
+                const { root: merkleRoot, proofsByIndex } = computeMerkleRootAndProofs(entries);
 
-        //         redeemData1 = {
-        //             index: entries[0].index,
-        //             timestamp: entries[0].timestamp,
-        //             receipient: entries[0].receipient,
-        //             receiving_amount: entries[0].receiving_amount,
-        //             sending_amount: entries[0].sending_amount,
-        //             proof: proofsByIndex[0],
-        //         };
+                redeemData1 = {
+                    index: entries[0].index,
+                    timestamp: entries[0].timestamp,
+                    receipient: entries[0].receipient,
+                    receiving_amount: entries[0].receiving_amount,
+                    sending_amount: entries[0].sending_amount,
+                    proof: proofsByIndex[0],
+                };
 
-        //         const setAdminsTx = new Transaction();
+                const setAdminsTx = new Transaction();
     
-        //         setAdminsTx.moveCall({
-        //             target: `${VAULT_PACKAGE_ID}::vault::set_admins`,
-        //             arguments: [
-        //                 setAdminsTx.sharedObjectRef({
-        //                     objectId: vaultObject.objectId,
-        //                     initialSharedVersion: vaultObject.version,
-        //                     mutable: true,
-        //                 }),
-        //                 setAdminsTx.pure.vector("address", [admin]),
-        //             ],
-        //         });
+                setAdminsTx.moveCall({
+                    target: `${VAULT_PACKAGE_ID}::vault::set_admins`,
+                    arguments: [
+                        setAdminsTx.sharedObjectRef({
+                            objectId: vaultObject.objectId,
+                            initialSharedVersion: vaultObject.version,
+                            mutable: true,
+                        }),
+                        setAdminsTx.pure.vector("address", [admin]),
+                    ],
+                });
 
-        //         await sendTransaction(client, keypair, setAdminsTx);
+                await sendTransaction(client, keypair, setAdminsTx);
 
-        //         const createEventTx = new Transaction();
+                const createEventTx = new Transaction();
 
-        //         createEventTx.moveCall({
-        //             target: `${VAULT_PACKAGE_ID}::vault::create_event`,
-        //             arguments: [
-        //                 createEventTx.sharedObjectRef({
-        //                     objectId: vaultObject.objectId,
-        //                     initialSharedVersion: vaultObject.version,
-        //                     mutable: true,
-        //                 }),
-        //                 createEventTx.pure.u64(eventId),
-        //                 createEventTx.pure.u16(userCount),
-        //                 createEventTx.pure.vector("u8", merkleRoot),
-        //                 createEventTx.object(receivingCoin.objectId),
-        //                 createEventTx.object(sendingCoin.objectId),
-        //             ],
-        //             typeArguments: [
-        //                 TOKEN_A,
-        //                 TOKEN_B,
-        //             ],
-        //         });
+                createEventTx.moveCall({
+                    target: `${VAULT_PACKAGE_ID}::vault::create_event`,
+                    arguments: [
+                        createEventTx.sharedObjectRef({
+                            objectId: vaultObject.objectId,
+                            initialSharedVersion: vaultObject.version,
+                            mutable: true,
+                        }),
+                        createEventTx.pure.u64(eventId),
+                        createEventTx.pure.u16(userCount),
+                        createEventTx.pure.vector("u8", merkleRoot),
+                        createEventTx.object(receivingCoin.objectId),
+                        createEventTx.object(sendingCoin.objectId),
+                    ],
+                    typeArguments: [
+                        TOKEN_A,
+                        TOKEN_B,
+                    ],
+                });
 
-        //         await sendTransaction(client, keypair, createEventTx);
+                await sendTransaction(client, keypair, createEventTx);
 
-        //         const redeemTx = new Transaction();
-        //         const feeCoin = redeemTx.splitCoins(redeemTx.gas, [redeemTx.pure.u64(10_000_000)]);
+                const redeemTx = new Transaction();
+                const feeCoin = redeemTx.splitCoins(redeemTx.gas, [redeemTx.pure.u64(10_000_000)]);
 
-        //         redeemTx.moveCall({
-        //             target: `${VAULT_PACKAGE_ID}::vault::redeem`,
-        //             arguments: [
-        //                 redeemTx.sharedObjectRef({
-        //                   objectId: vaultObject.objectId,
-        //                   initialSharedVersion: vaultObject.version,
-        //                   mutable: true,
-        //                 }),
-        //                 redeemTx.sharedObjectRef({
-        //                     objectId: feesObject.objectId,
-        //                     initialSharedVersion: feesObject.version,
-        //                     mutable: true,
-        //                 }),
-        //                 // clock
-        //                 redeemTx.object('0x6'),
-        //                 redeemTx.pure.u64(eventId),
-        //                 redeemTx.pure.u16(redeemData1.index),
-        //                 redeemTx.pure.u64(Number(redeemData1.timestamp)),
-        //                 redeemTx.pure.address(redeemData1.receipient),
-        //                 redeemTx.pure.u64(Number(redeemData1.receiving_amount)),
-        //                 redeemTx.pure.u64(Number(redeemData1.sending_amount)),
-        //                 redeemTx.pure.vector('vector<u8>', redeemData1.proof),
-        //                 redeemTx.object(userSendingCoin1.objectId),
-        //                 feeCoin,
-        //             ],
-        //             typeArguments: [
-        //                 TOKEN_A,
-        //                 TOKEN_B,
-        //             ],
-        //         });
+                redeemTx.moveCall({
+                    target: `${VAULT_PACKAGE_ID}::vault::redeem`,
+                    arguments: [
+                        redeemTx.sharedObjectRef({
+                          objectId: vaultObject.objectId,
+                          initialSharedVersion: vaultObject.version,
+                          mutable: true,
+                        }),
+                        redeemTx.sharedObjectRef({
+                            objectId: feesObject.objectId,
+                            initialSharedVersion: feesObject.version,
+                            mutable: true,
+                        }),
+                        // clock
+                        redeemTx.object('0x6'),
+                        redeemTx.pure.u64(eventId),
+                        redeemTx.pure.u16(redeemData1.index),
+                        redeemTx.pure.u64(Number(redeemData1.timestamp)),
+                        redeemTx.pure.address(redeemData1.receipient),
+                        redeemTx.pure.u64(Number(redeemData1.receiving_amount)),
+                        redeemTx.pure.u64(Number(redeemData1.sending_amount)),
+                        redeemTx.pure.vector('vector<u8>', redeemData1.proof),
+                        redeemTx.object(userSendingCoin1.objectId),
+                        feeCoin,
+                    ],
+                    typeArguments: [
+                        TOKEN_A,
+                        TOKEN_B,
+                    ],
+                });
 
-        //         await sendTransaction(client, mock_user_1_keypair, redeemTx);
-        //     }, 30_000);
+                await sendTransaction(client, mock_user_1_keypair, redeemTx);
+            }, 30_000);
             
-        //     describe('success', () => {
-        //         it('admin withdraw owner reward', async () => {
-        //             const amountToWithdraw = await getRemainingRewardBalance(client, vaultObject);
-        //             const receiverBalanceBefore = await getBalance(client, mock_user_1, SUI);
+            describe('success', () => {
+                it('admin withdraw owner reward', async () => {
+                    const amountToWithdraw = await getRemainingRewardBalance(client, vaultObject);
+                    const receiverBalanceBefore = await getBalance(client, mock_user_1, SUI);
 
-        //             const tx = new Transaction();
+                    const tx = new Transaction();
 
-        //             tx.moveCall({
-        //                 target: `${VAULT_PACKAGE_ID}::vault::withdraw_reward`,
-        //                 arguments: [
-        //                     tx.sharedObjectRef({
-        //                       objectId: vaultObject.objectId,
-        //                       initialSharedVersion: vaultObject.version,
-        //                       mutable: true,
-        //                     }),
-        //                     tx.pure.address(mock_user_1),
-        //                     tx.pure.u64(Number(amountToWithdraw)),
-        //                 ],
-        //             });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::withdraw_reward`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: vaultObject.objectId,
+                              initialSharedVersion: vaultObject.version,
+                              mutable: true,
+                            }),
+                            tx.pure.address(mock_user_1),
+                            tx.pure.u64(Number(amountToWithdraw)),
+                        ],
+                    });
 
-        //             await sendTransaction(client, admin_keypair, tx);
+                    await sendTransaction(client, admin_keypair, tx);
 
-        //             const remainingRewardBalance = await getRemainingRewardBalance(client, vaultObject);
-        //             const receiverBalanceAfter = await getBalance(client, mock_user_1, SUI);
+                    const remainingRewardBalance = await getRemainingRewardBalance(client, vaultObject);
+                    const receiverBalanceAfter = await getBalance(client, mock_user_1, SUI);
 
-        //             expect(remainingRewardBalance).toBe(0);
+                    expect(remainingRewardBalance).toBe(0);
 
-        //             const delta = receiverBalanceAfter - receiverBalanceBefore;
-        //             expect(delta).toBe(amountToWithdraw);
-        //         });
-        //     })
+                    const delta = receiverBalanceAfter - receiverBalanceBefore;
+                    expect(delta).toBe(amountToWithdraw);
+                });
+            })
     
-        //     describe('fail', () => {
-        //         it('non-owner caller', async () => {
-        //             const amountToWithdraw = await getRemainingRewardBalance(client, vaultObject);
+            describe('fail', () => {
+                it('non-owner caller', async () => {
+                    const amountToWithdraw = await getRemainingRewardBalance(client, vaultObject);
 
-        //             const tx = new Transaction();
+                    const tx = new Transaction();
 
-        //             tx.moveCall({
-        //                 target: `${VAULT_PACKAGE_ID}::vault::withdraw_reward`,
-        //                 arguments: [
-        //                     tx.sharedObjectRef({
-        //                       objectId: vaultObject.objectId,
-        //                       initialSharedVersion: vaultObject.version,
-        //                       mutable: true,
-        //                     }),
-        //                     tx.pure.address(admin),
-        //                     tx.pure.u64(Number(amountToWithdraw)),
-        //                 ],
-        //             });
+                    tx.moveCall({
+                        target: `${VAULT_PACKAGE_ID}::vault::withdraw_reward`,
+                        arguments: [
+                            tx.sharedObjectRef({
+                              objectId: vaultObject.objectId,
+                              initialSharedVersion: vaultObject.version,
+                              mutable: true,
+                            }),
+                            tx.pure.address(admin),
+                            tx.pure.u64(Number(amountToWithdraw)),
+                        ],
+                    });
 
-        //             const result = await sendTransaction(client, mock_user_1_keypair, tx);
+                    const result = await sendTransaction(client, mock_user_1_keypair, tx);
 
-        //             expect(result.effects?.status.status).toBe('failure');
-        //             expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_MUST_BE_OWNER_OR_ADMIN);
-        //         });
-        //     })
-        // })
+                    expect(result.effects?.status.status).toBe('failure');
+                    expect(result.effects?.abortError?.error_code).toBe(ERRORS.ERROR_MUST_BE_OWNER_OR_ADMIN);
+                });
+            })
+        })
     })
 });
