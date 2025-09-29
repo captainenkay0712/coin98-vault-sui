@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "@mysten/sui": "^1.38.0"
+  },
+  "scripts": {
+    "test:ts": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
+}
